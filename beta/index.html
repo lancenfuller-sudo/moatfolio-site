@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moatfolio: Build your castle. Widen your moat. (Beta)</title>
+<meta name="description" content="Moatfolio: bilingual (English/Spanish) value-investing education in the Graham, Buffett and Munger tradition. Pick 3 to 5 wonderful businesses, widen your moat and build a second income. A Quantum Ridge Capital LLC product, alongside Flow Fund. Example data; not affiliated with Berkshire Hathaway, Warren Buffett, Morningstar, Disney or Camelot.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://rsms.me/"><link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Michroma&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="es" href="?lang=es">
+<meta property="og:title" content="Moatfolio: Build your castle. Widen your moat.">
+<meta property="og:description" content="Fewer stocks. Wider moats. Get in the Flow. Then build your moat. English & Español.">
+<meta property="og:image" content="assets/moatfolio-app-icon.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles2.css">
+<link rel="stylesheet" href="calm.css">
+</head>
+<body>
+<div class="splash" id="splash" aria-hidden="true"><img src="assets/moatfolio-mark.svg" alt="" width="132" height="132"><div class="sp-word" data-wordmark><span class="wm-c">moat</span>folio<span class="wm-c wm-ai">.ai</span></div><div class="sp-tag" data-i18n-html="hero.h1"></div><div class="sp-bar"><i></i></div></div>
+<div class="bg" aria-hidden="true">
+  <div class="horizon"></div>
+  <div class="grid-floor"><div class="grid-plane"></div></div>
+  <canvas id="trails"></canvas>
+  <div class="vignette"></div>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#home" aria-label="Moatfolio">
+    <img class="logo-mark" src="assets/moatfolio-mark.svg" alt="" width="40" height="40">
+    <span class="wordmark" data-wordmark><span class="wm-c">moat</span>folio<span class="wm-c wm-ai">.ai</span></span>
+    <span class="beta">BETA</span>
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="#" data-view="home" data-i18n="nav2.home"></a>
+    <a href="#" data-view="five" data-i18n="nav2.five"></a>
+    <a href="#" data-view="lab" data-i18n="nav2.lab"></a>
+    <a href="#" data-view="owl" data-i18n="nav2.owl"></a>
+    <a href="#" data-view="throne" data-i18n="nav2.throne"></a>
+  </nav>
+  <div class="prefs">
+    <button class="icon-btn" id="btnTheme" type="button" aria-label="Light / dark mode"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
+    <button class="icon-btn" id="btnSearch" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+    <button class="icon-btn" id="btnSettings" type="button" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button data-lang="en" aria-pressed="true">EN</button><button data-lang="es" aria-pressed="false">ES</button><span class="lang-glider"></span>
+    </div>
+    <label class="cur"><span class="sr" data-i18n="ui.currency"></span>
+      <select id="currency" aria-label="Currency">
+        <option>USD</option><option>MXN</option><option>COP</option><option>ARS</option><option>CLP</option><option>PEN</option><option>DOP</option><option>BRL</option><option>CAD</option><option>EUR</option><option>GBP</option>
+      </select>
+    </label>
+  </div>
+  <div class="practice-strip" id="pstrip"><i></i><span data-i18n="pm.badge"></span></div>
+</header>
+<div class="live-bar" id="liveBar" role="status"></div>
+
+<main>
+<!-- THE KING'S THRONE -->
+<section class="throne" id="throne"><div id="throneBox"><div class="skel-wrap"><div class="skel big"></div><div class="skel"></div><div class="skel"></div></div></div></section>
+
+<!-- THE CASTLE (dashboard) -->
+<div class="section-head castle-head reveal"><p class="eyebrow" data-i18n="dash.eyebrow"></p><h2 data-i18n="dash.h2"></h2></div>
+<section class="dash reveal" id="dash">
+  <div class="glass dash-card">
+    <div class="dash-top">
+      <div>
+        <p class="dash-label"><span id="dashLabelTxt"></span> <span class="tag-ex" data-i18n="dash.illus"></span></p>
+        <p class="dash-exflag" id="dashExFlag"></p>
+        <div class="big-num" id="dashNum">$0</div>
+        <p class="delta"><span class="pill up" id="dashPill"></span> <span class="muted small" id="dashSub"></span></p>
+      </div>
+      <img class="dash-owl" src="assets/owl-avatar.png" alt="" width="64" height="64">
+    </div>
+    <canvas id="dashChart" class="dash-chart" aria-label="Portfolio value chart" role="img"></canvas>
+    <div class="ranges" id="ranges"><button data-r="1D" class="on">1D</button><button data-r="1W">1W</button><button data-r="1M">1M</button><button data-r="3M">3M</button><button data-r="1Y">1Y</button><button data-r="ALL">ALL</button></div>
+    <div class="bp-row" id="buyPower"></div>
+  </div>
+  <div class="dash-side">
+    <div class="side-head"><h3 data-i18n="dash.picks"></h3><a href="#five" class="link" data-i18n="dash.seeAll"></a></div>
+    <div class="swipe" id="pickCards"></div>
+    <div class="camelot-note glass" id="camelotNote"></div>
+    <div class="side-head"><h3 data-i18n="dash.watch"></h3></div>
+    <div class="watch glass" id="watchMini"></div>
+    <div class="home-news" id="homeNews"></div>
+  </div>
+</section>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-copy reveal">
+    <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+    <h1 data-i18n-html="hero.h1"></h1>
+    <p class="lede" data-i18n-html="hero.lede"></p>
+    <div class="cta-row">
+      <a href="#five" class="btn primary" data-i18n="hero.cta1"></a>
+      <a href="#throne" class="btn ghost"><span data-i18n="hero.cta3"></span> →</a>
+      <button type="button" class="btn ghost" id="heroTour" data-i18n="hero.tour"></button>
+    </div>
+    <ul class="trust">
+      <li><b>3–5</b><span data-i18n="hero.t1"></span></li>
+      <li><b>8</b><span data-i18n="hero.t2"></span></li>
+      <li><b>60+</b><span data-i18n="hero.t3"></span></li>
+      <li><b>EN·ES</b><span data-i18n="hero.t4"></span></li>
+    </ul>
+  </div>
+  <div class="hero-art reveal">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="owl-frame"><img src="assets/owl-hero.jpg" alt="{owl} the owl: a dark-feathered owl with glowing blue round glasses perched on a light-line branch" width="900" height="900"></div>
+    <div class="float-card fc1"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/></svg></span><div><b data-i18n="hero.f1"></b><small data-i18n="hero.f1s"></small></div></div>
+    <div class="float-card fc2"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21V9l3 2V7l3 2V5l3 2 3-2v4l3-2v4l3-2v12z"/></svg></span><div><b data-i18n="hero.f2"></b><small data-i18n="hero.f2s"></small></div></div>
+    <div class="float-card fc3"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8M15 8h5v5"/></svg></span><div><b data-i18n="hero.f3"></b><small data-i18n="hero.f3s"></small></div></div>
+    <p class="owl-name" data-i18n-html="hero.owl"></p>
+  </div>
+</section>
+
+<!-- NIGHT WATCH -->
+<section class="nightwatch" id="watch">
+  <div class="nw-banner reveal">
+    <img src="assets/owl-nightwatch.jpg" alt="The owl keeping watch at night above a sleeping city with sunrise, sun and moon panels" width="1600" height="900" loading="lazy">
+    <div class="gb-copy"><p class="eyebrow" data-i18n="nw.eyebrow"></p><h2 data-i18n="nw.h2"></h2><p class="sub" data-i18n="nw.sub"></p>
+      <div class="nw-clock"><span data-i18n="nw.c1"></span><span data-i18n="nw.c2"></span><span data-i18n="nw.c3"></span><span data-i18n="nw.c4"></span></div></div>
+  </div>
+  <div class="nw-layout">
+    <div class="nw-tabs reveal" id="nwTabs">
+      <button data-s="pre" class="on"><svg viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0112 0M12 6v3M5 10l2 1.5M19 10l-2 1.5"/></svg><span data-i18n="nw.pre"></span></button>
+      <button data-s="mkt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><span data-i18n="nw.mkt"></span></button>
+      <button data-s="post"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><span data-i18n="nw.post"></span></button>
+    </div>
+    <div class="glass nw-panel reveal">
+      <div class="nw-head"><h3 id="nwTitle"></h3><span class="tag-ex" data-i18n="nw.illus"></span></div>
+      <p class="muted small" id="nwEx"></p>
+      <div class="cam glass-in" id="camStrip"></div>
+      <div class="nw-grid" id="nwGrid"></div>
+      <div class="nw-wisdom"><img src="assets/owl-avatar.png" alt="" width="44" height="44"><span id="nwWisdom"></span></div>
+      <p class="fine" data-i18n="nw.note"></p>
+      <p class="fine" data-i18n="nw.partner"></p>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain" id="why">
+  <div class="section-head reveal"><p class="eyebrow" data-i18n="why.eyebrow"></p><h2 data-i18n="why.h2"></h2></div>
+  <div class="pain-grid">
+    <article class="glass reveal"><span class="num">01</span><h3 data-i18n="why.1h"></h3><p data-i18n="why.1p"></p></article>
+    <article class="glass reveal"><span class="num">02</span><h3 data-i18n="why.2h"></h3><p data-i18n="why.2p"></p></article>
+    <article class="glass reveal"><span class="num">03</span><h3 data-i18n="why.3h"></h3><p data-i18n="why.3p"></p></article>
+    <article class="glass reveal"><span class="num">04</span><h3 data-i18n="why.4h"></h3><p data-i18n="why.4p"></p></article>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="compare" id="compare">
+  <div class="section-head reveal"><p class="eyebrow" data-i18n="cmp.eyebrow"></p><h2 data-i18n="cmp.h2"></h2><p class="sub" data-i18n="cmp.sub"></p></div>
+  <div class="glass scroll-x cmp-wrap reveal">
+  <table class="cmp">
+    <thead><tr><th></th><th><span data-i18n="cmp.c1"></span><br><small data-i18n="cmp.c1s"></small></th><th><span data-i18n="cmp.c2"></span><br><small data-i18n="cmp.c2s"></small></th><th class="us" data-brand></th></tr></thead>
+    <tbody>
+      <tr><td data-i18n="cmp.r1"></td><td data-i18n="cmp.r1a"></td><td data-i18n="cmp.r1b"></td><td class="us" data-i18n="cmp.r1c"></td></tr>
+      <tr><td data-i18n="cmp.r2"></td><td data-i18n="cmp.r2a"></td><td data-i18n="cmp.r2b"></td><td class="us" data-i18n="cmp.r2c"></td></tr>
+      <tr><td data-i18n="cmp.r3"></td><td data-i18n="cmp.r3a"></td><td data-i18n="cmp.r3b"></td><td class="us" data-i18n="cmp.r3c"></td></tr>
+      <tr><td data-i18n="cmp.r4"></td><td data-i18n="cmp.r4a"></td><td data-i18n="cmp.r4b"></td><td class="us" data-i18n="cmp.r4c"></td></tr>
+      <tr><td data-i18n="cmp.r5"></td><td data-i18n="cmp.r5a"></td><td data-i18n="cmp.r5b"></td><td class="us" data-i18n="cmp.r5c"></td></tr>
+      <tr><td data-i18n="cmp.r6"></td><td data-i18n="cmp.r6a"></td><td data-i18n="cmp.r6b"></td><td class="us" data-i18n="cmp.r6c"></td></tr>
+      <tr><td data-i18n="cmp.r7"></td><td data-i18n="cmp.r7a"></td><td data-i18n="cmp.r7b"></td><td class="us" data-i18n="cmp.r7c"></td></tr>
+      <tr><td data-i18n="cmp.r8"></td><td>–</td><td>–</td><td class="us" data-i18n="cmp.r8c"></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine center" data-i18n="cmp.fine"></p>
+</section>
+
+<!-- WISE FIVE -->
+<section class="five" id="five">
+  <div class="banner reveal">
+    <div><p class="eyebrow" data-i18n="five.eyebrow"></p><h2 data-i18n="five.h2"></h2><p class="sub" data-i18n-html="five.sub"></p></div>
+    <div class="banner-img"><img src="assets/owl-research.jpg" alt="" width="900" height="675" loading="lazy"></div>
+  </div>
+  <div class="five-layout">
+    <form class="glass card-form reveal" id="stockForm" autocomplete="off">
+      <h3 data-i18n="five.add"></h3>
+      <div class="grid2">
+        <label class="span2"><span data-i18n="f.ticker"></span><select name="ticker" id="exSel"></select></label>
+        <input type="hidden" name="name">
+        <label><span data-i18n="f.price"></span> <em class="cur-tag"></em><input name="price" type="number" step="0.01" min="0" required placeholder="100"></label>
+        <label><span data-i18n="f.iv"></span> <em class="cur-tag"></em><input name="iv" type="number" step="0.01" min="0" required placeholder="140"></label>
+        <label><span data-i18n="f.roic"></span><input name="roic" type="number" step="0.1" required placeholder="18"></label>
+        <label><span data-i18n="f.de"></span><input name="de" type="number" step="0.01" min="0" required placeholder="0.4"></label>
+        <label><span data-i18n="f.fcf"></span><input name="fcf" type="number" min="0" max="10" required placeholder="9"></label>
+        <label><span data-i18n="f.yield"></span><input name="yield" type="number" step="0.01" min="0" required placeholder="2.8"></label>
+        <label><span data-i18n="f.divyrs"></span><input name="divyrs" type="number" min="0" required placeholder="12"></label>
+        <label class="range"><span data-i18n="f.moat"></span> <output id="moatOut">3</output><input name="moat" type="range" min="1" max="5" value="3"></label>
+        <label class="range"><span data-i18n="f.mgmt"></span> <output id="mgmtOut">3</output><input name="mgmt" type="range" min="1" max="5" value="3"></label>
+        <label class="check"><input name="circle" type="checkbox" checked> <span data-i18n="f.circle"></span></label>
+      </div>
+      <details class="adv"><summary data-i18n="adv.sum"></summary><p class="fine" data-i18n="adv.note"></p>
+        <div class="grid2">
+          <label><span data-i18n="adv.eps"></span><input name="a_eps" type="number" step="0.01" placeholder="6.4"></label>
+          <label><span data-i18n="adv.bvps"></span><input name="a_bvps" type="number" step="0.01" placeholder="52"></label>
+          <label><span data-i18n="adv.fcfps"></span><input name="a_fcfps" type="number" step="0.01" placeholder="5.6"></label>
+          <label><span data-i18n="adv.g"></span><input name="a_g" type="number" step="0.1" placeholder="6"></label>
+          <label><span data-i18n="adv.wacc"></span><input name="a_wacc" type="number" step="0.1" placeholder="8"></label>
+          <label><span data-i18n="adv.ic"></span><input name="a_ic" type="number" step="0.1" placeholder="9"></label>
+          <label><span data-i18n="adv.estab"></span><input name="a_estab" type="number" min="1" max="5" step="1" placeholder="4"></label>
+          <label><span data-i18n="adv.beta"></span><input name="a_beta" type="number" step="0.05" placeholder="0.9"></label>
+          <label><span data-i18n="adv.vol"></span><input name="a_vol" type="number" step="0.5" placeholder="19"></label>
+          <label><span data-i18n="adv.mu"></span><input name="a_mu" type="number" step="0.5" placeholder="9"></label>
+        </div></details>
+      <div class="form-actions">
+        <button class="btn primary" type="submit" data-i18n="five.score"></button>
+        <button class="btn ghost" type="button" id="loadExamples" data-i18n="five.examples"></button>
+      </div>
+      <p class="fine" data-i18n="five.fine"></p>
+    </form>
+
+    <aside class="glass portfolio reveal">
+      <div class="pf-head"><img src="assets/owl-avatar.png" alt="" width="44" height="44"><div><h3 data-i18n="five.my"></h3><small id="pfCount"></small></div></div>
+      <div class="donut-wrap"><canvas id="donut" width="220" height="220" aria-label="Portfolio weights donut" role="img"></canvas><div class="donut-center"><b id="donutN">0</b><small>/ 5</small></div></div>
+      <p class="muted small center" data-i18n="five.donut"></p>
+      <div class="seats" id="seats"></div>
+      <div class="pf-stats">
+        <div><small data-i18n="five.avgScore"></small><b id="pfScore">–</b></div>
+        <div><small data-i18n="five.avgYield"></small><b id="pfYield">–</b></div>
+        <div><small data-i18n="five.avgMos"></small><b id="pfMos">–</b></div>
+      </div>
+      <button class="btn primary wide" id="sendToIncome" type="button" data-i18n="five.toIncome"></button>
+    </aside>
+  </div>
+
+  <div class="glass table-wrap reveal">
+    <div class="table-head"><h3 data-i18n="five.cands"></h3><span class="legend"><i class="v-g"></i><span data-i18n="five.leg1"></span> <i class="v-y"></i><span data-i18n="five.leg2"></span> <i class="v-r"></i><span data-i18n="five.leg3"></span></span></div>
+    <div class="watchlist" id="candList"></div>
+    <div class="empty" id="emptyMsg"><img src="assets/owl-research.jpg" alt="" width="260" loading="lazy"><p data-i18n="five.empty"></p></div>
+  </div>
+
+  <div class="council" id="council"></div>
+
+  <details class="glass method reveal">
+    <summary data-i18n="m.sum"></summary>
+    <div class="method-grid">
+      <div><b data-i18n="m.1"></b><p data-i18n="m.1p"></p></div><div><b data-i18n="m.2"></b><p data-i18n="m.2p"></p></div>
+      <div><b data-i18n="m.3"></b><p data-i18n="m.3p"></p></div><div><b data-i18n="m.4"></b><p data-i18n="m.4p"></p></div>
+      <div><b data-i18n="m.5"></b><p data-i18n="m.5p"></p></div><div><b data-i18n="m.6"></b><p data-i18n="m.6p"></p></div>
+      <div><b data-i18n="m.7"></b><p data-i18n="m.7p"></p></div><div><b data-i18n="m.8"></b><p data-i18n="m.8p"></p></div>
+    </div>
+  </details>
+</section>
+
+<!-- INCOME -->
+<section class="income" id="income">
+  <div class="banner reveal">
+    <div><p class="eyebrow" data-i18n="inc.eyebrow"></p><h2 data-i18n="inc.h2"></h2><p class="sub" data-i18n-html="inc.sub"></p></div>
+    <div class="banner-img"><img src="assets/owl-income.jpg" alt="" width="900" height="675" loading="lazy"></div>
+  </div>
+  <div class="income-layout">
+    <form class="glass card-form reveal" id="incomeForm">
+      <p class="arthur-line" id="incGoal"></p>
+      <label><span data-i18n="inc.start"></span> <em class="cur-tag"></em><input id="inStart" type="number" min="0" step="100" value="25000"></label>
+      <label><span data-i18n="inc.monthly"></span> <em class="cur-tag"></em><input id="inMonthly" type="number" min="0" step="25" value="600"></label>
+      <label class="range"><span data-i18n="inc.yield"></span> <output id="outYield"></output><input id="inYield" type="range" min="0.5" max="8" step="0.1" value="3.2"></label>
+      <label class="range"><span data-i18n="inc.growth"></span> <output id="outGrowth"></output><input id="inGrowth" type="range" min="0" max="15" step="0.5" value="6"></label>
+      <label class="range"><span data-i18n="inc.years"></span> <output id="outYears"></output><input id="inYears" type="range" min="1" max="40" step="1" value="20"></label>
+      <label class="check"><input id="inDrip" type="checkbox" checked> <span data-i18n="inc.drip"></span></label>
+      <p class="fine" data-i18n="inc.fine"></p>
+    </form>
+    <div class="glass chart-card reveal">
+      <div class="kpis">
+        <div class="kpi big"><small id="kLabel"></small><b id="kAnnual">$0</b><span id="kMonthly" class="muted"></span></div>
+        <div class="kpi"><small data-i18n="inc.kContrib"></small><b id="kContrib">$0</b></div>
+        <div class="kpi"><small data-i18n="inc.kValue"></small><b id="kValue">$0</b></div>
+        <div class="kpi"><small data-i18n="inc.kYoc"></small><b id="kYoc">0%</b></div>
+      </div>
+      <canvas id="incomeChart" aria-label="Bar chart of projected annual dividend income by year" role="img"></canvas>
+      <div class="milestones" id="milestones"></div>
+    </div>
+  </div>
+</section>
+
+<!-- AVALON: Arthur's Legacy -->
+<section class="avalon" id="avalon"><div id="avalonBox"></div><div id="tithe"></div></section>
+
+<!-- LAB (Merlin's Lab) -->
+<section class="lab" id="lab">
+  <div class="banner reveal">
+    <div><p class="eyebrow" data-i18n="lab.eyebrow"></p><h2 data-i18n="lab.h2"></h2><p class="sub" data-i18n-html="lab.sub"></p></div>
+    <div class="banner-img"><img src="assets/owl-lab.jpg" alt="" width="900" height="675" loading="lazy"></div>
+  </div>
+  <div class="risklab" id="riskLab"></div>
+  <div class="lab-sub" id="backtest"></div>
+  <div class="lab-sub" id="grail"></div>
+  <div class="lab-sub" id="blackbelt"></div>
+  <h3 class="cards-h" data-i18n="lab.cardsH"></h3>
+  <div class="lab-tabs reveal" id="labTabs"></div>
+  <div class="lab-grid" id="labGrid"></div>
+  <p class="fine center" data-i18n="lab.fine"></p>
+</section>
+
+<!-- LIBRARY -->
+<section class="agent" id="ips"><div id="ipsBox"></div></section>
+<section class="agent" id="arthur"><div id="arthurBox"></div></section>
+<section class="agent" id="merlin"><div id="merlinBox"></div></section>
+<section class="practice" id="practice"><div id="practiceBox"></div></section>
+
+<section class="library" id="library">
+  <div class="banner reveal">
+    <div><p class="eyebrow" data-i18n="lib.eyebrow"></p><h2 data-i18n="lib.h2"></h2><p class="sub" data-i18n="lib.sub"></p></div>
+    <div class="banner-img"><img src="assets/owl-library.jpg" alt="" width="900" height="675" loading="lazy"></div>
+  </div>
+  <div class="arthur-read glass" id="libArthur"></div>
+  <div class="themes swipe-m" id="themes"></div>
+
+  <div class="glass habits reveal">
+    <div class="habits-head"><img src="assets/owl-avatar.png" alt="" width="56" height="56"><div><h3 data-i18n="lib.habits"></h3><p class="muted" data-i18n="lib.habitsNote"></p></div></div>
+    <div class="habit-grid">
+      <div><b data-i18n="h.1"></b><p data-i18n="h.1p"></p></div><div><b data-i18n="h.2"></b><p data-i18n="h.2p"></p></div><div><b data-i18n="h.3"></b><p data-i18n="h.3p"></p></div>
+      <div><b data-i18n="h.4"></b><p data-i18n="h.4p"></p></div><div><b data-i18n="h.5"></b><p data-i18n-html="h.5p"></p></div><div><b data-i18n="h.6"></b><p data-i18n="h.6p"></p></div>
+    </div>
+  </div>
+
+  <div class="glass letters reveal">
+    <div class="letters-head">
+      <div><h3 data-i18n="lib.letters"></h3><p class="muted" data-i18n="lib.lettersSub"></p></div>
+      <a class="btn primary" href="https://www.berkshirehathaway.com/letters/letters.html" target="_blank" rel="noopener" data-i18n="lib.archive"></a>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <div class="year-note" id="yearNote"></div>
+  </div>
+
+  <div class="books reveal">
+    <div class="book b1"><span>Benjamin Graham</span><b>The Intelligent Investor</b><small data-i18n="b.1"></small></div>
+    <div class="book b2"><span>Graham &amp; Dodd</span><b>Security Analysis</b><small data-i18n="b.2"></small></div>
+    <div class="book b3"><span>Peter Bevelin</span><b>Seeking Wisdom</b><small data-i18n="b.3"></small></div>
+    <div class="book b4"><span>Warren Buffett</span><b data-i18n="b.4t"></b><small data-i18n="b.4"></small></div>
+  </div>
+</section>
+
+<!-- ASK THE OWL -->
+<section class="owl" id="owl">
+  <div class="section-head reveal"><p class="eyebrow" data-i18n="owl.eyebrow"></p><h2 data-i18n="owl.h2"></h2><p class="sub" data-i18n="owl.sub"></p></div>
+  <div class="owl-layout">
+    <div class="owl-portrait reveal"><img src="assets/owl-wave.jpg" alt="{owl} the owl waving hello" width="800" height="800" loading="lazy"></div>
+    <div class="chat glass reveal">
+      <div class="chat-head"><img src="assets/owl-avatar.png" alt="" width="42" height="42"><div><b data-i18n="owl.name"></b><small><i class="live"></i> <span data-i18n="owl.status"></span></small></div></div>
+      <div class="chat-log" id="chatLog" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="chat-input" id="chatForm"><input id="chatText" data-i18n-ph="owl.ph" autocomplete="off"><button class="btn primary" type="submit" data-i18n="owl.ask"></button></form>
+    </div>
+  </div>
+</section>
+
+<!-- SQUIRE TO KNIGHT -->
+<section class="squire" id="squire"><div id="squireBox"></div></section>
+
+<!-- TEMPLAR CREDIT (concept) -->
+<section class="templar" id="templar"><div id="templarBox"></div></section>
+
+<!-- FAMILY -->
+<section class="family" id="family">
+  <div class="global-banner reveal">
+    <img src="assets/owl-global.jpg" alt="{owl} the owl holding a glowing globe above a river of light" width="1600" height="900" loading="lazy">
+    <div class="gb-copy"><p class="eyebrow" data-i18n="fam.eyebrow"></p><h2 data-i18n="fam.h2"></h2><p class="sub" data-i18n="fam.sub"></p></div>
+  </div>
+  <div class="flow-row">
+    <a class="glass flow-card reveal" href="https://quantumridgecapital.com" target="_blank" rel="noopener">
+      <div class="logo-mark qrc">QRC</div><span class="step">01 · <span data-i18n="fam.qrc"></span></span><h3>Quantum Ridge Capital</h3><p data-i18n="fam.qrcP"></p><span class="go">quantumridgecapital.com ↗</span>
+    </a>
+    <a class="glass flow-card reveal" href="https://flowfund.ai" target="_blank" rel="noopener">
+      <div class="logo-mark ff">FF</div><span class="step">02 · <span data-i18n="fam.ff"></span></span><h3>Flow Fund</h3><p data-i18n="fam.ffP"></p><span class="go">flowfund.ai ↗</span>
+    </a>
+    <div class="glass flow-card me reveal">
+      <div class="logo-mark wz"><img src="assets/icon-64.png" alt="" width="44" height="44"></div><span class="step">03 · <span data-i18n="fam.wise"></span></span><h3 data-brand></h3><p data-i18n="fam.wiseP"></p><span class="go" data-i18n="fam.here"></span>
+    </div>
+  </div>
+  <div class="glass global-note reveal"><span class="globe-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div><h3 data-i18n="fam.global"></h3><p data-i18n="fam.globalP"></p></div></div>
+  <blockquote class="torch reveal"><p data-i18n="fam.torch"></p><cite data-i18n="fam.torchC"></cite></blockquote>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="f-top">
+    <a class="brand" href="#home"><img class="logo-mark" src="assets/moatfolio-mark.svg" alt="" width="36" height="36"><span class="wordmark" data-wordmark><span class="wm-c">moat</span>folio<span class="wm-c wm-ai">.ai</span></span></a>
+    <p class="f-slogan" data-i18n-html="foot.slogan"></p>
+    <span class="foot-dom" data-i18n="foot.domain"></span>
+    <nav><a href="https://quantumridgecapital.com" target="_blank" rel="noopener">Quantum Ridge Capital</a><a href="https://flowfund.ai" target="_blank" rel="noopener">Flowfund.ai</a><a href="https://www.berkshirehathaway.com/letters/letters.html" target="_blank" rel="noopener" data-i18n="foot.letters"></a></nav>
+  </div>
+  <div class="f-family"><span data-i18n="foot.family"></span> · <b>QRC</b> <i>/</i> <b>Flow Fund</b> <i>/</i> <b data-brand></b></div>
+  <p class="f-broker" data-i18n="foot.broker"></p>
+  <p class="f-broker" data-i18n="foot.na"></p>
+  <div class="disclaimer">
+    <p class="qrc-disc" data-i18n="d.5"></p><p data-i18n-html="d.0"></p><p data-i18n-html="d.1"></p><p data-i18n-html="d.2"></p><p data-i18n="d.3"></p><p data-i18n="d.4"></p><p class="copy" id="copy"></p>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="App">
+  <a href="#" data-view="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span data-i18n="tab.home"></span></a>
+  <a href="#" data-view="five"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg><span data-i18n="tab.five"></span></a>
+  <a href="#" data-view="lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 001.3 2h13.4A1.5 1.5 0 0020 19l-6-10V3"/></svg><span data-i18n="tab.lab"></span></a>
+  <a href="#" data-view="owl"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="11" r="3"/><circle cx="15.5" cy="11" r="3"/><path d="M4 6l3 2M20 6l-3 2M11 16l1 1.5 1-1.5"/></svg><span data-i18n="tab.owl"></span></a>
+  <a href="#" data-view="throne"><svg viewBox="0 0 24 24"><path d="M5 20V9l3 2 4-6 4 6 3-2v11zM5 20h14"/></svg><span data-i18n="tab.throne"></span></a>
+</nav>
+<div class="sheet tsheet" id="tsheet" hidden><div class="sheet-bg"></div><div class="sheet-panel glass" id="tsheetPanel"></div></div>
+<div class="sheet" id="sheet" hidden><div class="sheet-bg"></div><div class="sheet-panel glass" id="sheetPanel"></div></div>
+<script src="calm-pre.js"></script>
+<script src="brand.js"></script>
+<script src="i18n.js"></script>
+<script src="i18n2.js"></script>
+<script src="core.js"></script>
+<script src="data-lab.js"></script>
+<script src="data-lib.js"></script>
+<script src="data-owl.js"></script>
+<script src="five.js"></script>
+<script src="income.js"></script>
+<script src="camelot.js"></script>
+<script src="council-ui.js"></script>
+<script src="throne.js"></script>
+<script src="avalon.js"></script>
+<script src="risk.js"></script>
+<script src="bt.js"></script>
+<script src="extras.js"></script>
+<script src="live.js"></script>
+<script src="sheets.js"></script>
+<script src="tour.js"></script>
+<script src="app.js"></script>
+<script src="trade.js"></script>
+<script src="legacy.js"></script>
+<script src="agents.js"></script>
+<script src="views.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://moatfolio.ai/sitemap.xml
