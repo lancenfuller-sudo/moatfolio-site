@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="styles2.css">
 <link rel="stylesheet" href="calm.css">
+<link rel="stylesheet" href="squire.css">
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><img src="assets/moatfolio-mark.svg" alt="" width="132" height="132"><div class="sp-word" data-wordmark><span class="wm-c">moat</span>folio<span class="wm-c wm-ai">.ai</span></div><div class="sp-tag" data-i18n-html="hero.h1"></div><div class="sp-bar"><i></i></div></div>
@@ -41,6 +42,7 @@
     <a href="#" data-view="five" data-i18n="nav2.five"></a>
     <a href="#" data-view="lab" data-i18n="nav2.lab"></a>
     <a href="#" data-view="owl" data-i18n="nav2.owl"></a>
+    <a href="#" data-view="research" data-i18n="nav2.research"></a>
     <a href="#" data-view="throne" data-i18n="nav2.throne"></a>
   </nav>
   <div class="prefs">
@@ -380,6 +382,8 @@
   <div class="glass global-note reveal"><span class="globe-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div><h3 data-i18n="fam.global"></h3><p data-i18n="fam.globalP"></p></div></div>
   <blockquote class="torch reveal"><p data-i18n="fam.torch"></p><cite data-i18n="fam.torchC"></cite></blockquote>
 </section>
+<!-- SQUIRE research terminal -->
+<section class="research" id="research"><div id="squireTerm"></div></section>
 </main>
 
 <footer class="footer">
@@ -402,6 +406,7 @@
   <a href="#" data-view="five"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg><span data-i18n="tab.five"></span></a>
   <a href="#" data-view="lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 001.3 2h13.4A1.5 1.5 0 0020 19l-6-10V3"/></svg><span data-i18n="tab.lab"></span></a>
   <a href="#" data-view="owl"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="11" r="3"/><circle cx="15.5" cy="11" r="3"/><path d="M4 6l3 2M20 6l-3 2M11 16l1 1.5 1-1.5"/></svg><span data-i18n="tab.owl"></span></a>
+  <a href="#" data-view="research"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5M8 12.5l2-2.5 1.6 1.6L13.5 9"/></svg><span data-i18n="tab.research"></span></a>
   <a href="#" data-view="throne"><svg viewBox="0 0 24 24"><path d="M5 20V9l3 2 4-6 4 6 3-2v11zM5 20h14"/></svg><span data-i18n="tab.throne"></span></a>
 </nav>
 <div class="sheet tsheet" id="tsheet" hidden><div class="sheet-bg"></div><div class="sheet-panel glass" id="tsheetPanel"></div></div>
@@ -431,5 +436,7 @@
 <script src="legacy.js"></script>
 <script src="agents.js"></script>
 <script src="views.js"></script>
+<script src="squire-data.js"></script>
+<script src="squire.js"></script>
 </body>
 </html>

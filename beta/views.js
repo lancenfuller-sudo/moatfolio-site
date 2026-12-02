@@ -21,10 +21,11 @@ const DEF = {
  five: {pages: [P('table', () => o('Candidates', 'Candidatos'), ['#five .five-layout', '#five .table-wrap']), P('council', () => o('Knights & Score', 'Caballeros y Puntaje'), ['#council']), P('method', () => o('How it works', 'Cómo funciona'), ['#five .method']), P('arthur', () => o('Ask Arthur', 'Pregunta a Arturo'), ['#arthur'])]},
  lab: {pages: [P('merlin', () => o('Ask Merlin', 'Pregunta a Merlín'), ['#merlin']), P('risk', () => o('Risk', 'Riesgo'), ['#riskLab']), P('backtest', () => o('Backtest', 'Backtest'), ['#backtest']), P('grail', () => o('Balance', 'Equilibrio'), ['#grail']), P('blackbelt', () => o('Black Belt', 'Cinturón Negro'), ['#blackbelt']), P('formulas', () => o('Formulas', 'Fórmulas'), ['#lab .cards-h', '#labTabs', '#labGrid', '#lab > .fine'])]},
  owl: {pages: [P('news', () => o('News', 'Noticias'), ['#watch']), P('ask', () => o('Ask the owl', 'Pregunta al búho'), ['#owl'])]},
+ research: {pages: [P('main', null, ['#research'])]},
  throne: {pages: [P('menu', null, ['#acctMenu']), P('throne', null, ['#throne']), P('income', null, ['#income']), P('legacy', null, ['#avalon']), P('learn', null, ['#squire']), P('templar', null, ['#templar']), P('practice', null, ['#practice']), P('ips', null, ['#ips']), P('library', null, ['#library']), P('about', null, ['#why', '#compare', '#family'])]}
 };
 const SEG = ['five', 'lab', 'owl'];           // views that show a segmented page switcher
-const cur = {home: 'main', five: 'table', lab: 'risk', owl: 'news', throne: 'menu'};
+const cur = {home: 'main', five: 'table', lab: 'risk', owl: 'news', research: 'main', throne: 'menu'};
 let view = 'home';
 const els = p => p.els.flatMap(qa);
 function build() {
@@ -74,6 +75,7 @@ const row = (icon, title, sub, attr) => `<button type="button" class="mrow" ${at
 function menus() {
  $('homeCards').innerHTML = `<h3 class="list-h">${esc(o('Explore', 'Explorar'))}</h3><div class="mlist">${[
   [I.trade, o('Practice account', 'Cuenta de práctica'), o('Try buying and selling with $10,000 of pretend money', 'Practica comprar y vender con $10,000 de dinero ficticio'), 'data-go="#practice"'],
+  [I.book, o('Squire research terminal', 'Terminal de investigación Escudero'), o('Tear sheets, financials, comps, charts and the QRC screen (example data)', 'Fichas, finanzas, comparables, gráficas y el filtro QRC (datos de ejemplo)'), 'data-go="#research"'],
   [I.crown, o('Ask Arthur', 'Pregunta a Arturo'), o('AI demo: drafts an example Moatfolio from the IPS', 'Demo de IA: redacta un Moatfolio de ejemplo desde el IPS'), 'data-go="#arthur"'],
   [I.flask, o('Ask Merlin', 'Pregunta a Merlín'), o('AI demo: drift, rebalance plan, risk and reward', 'Demo de IA: desvío, plan de rebalanceo, riesgo y recompensa'), 'data-go="#merlin"'],
   [I.table, o('The Round Table', 'La Mesa Redonda'), o('Ten simple tests for any business', 'Diez pruebas simples para cualquier negocio'), 'data-go="#council"'],
@@ -92,6 +94,7 @@ function menus() {
   [I.crown, o('Ask Arthur', 'Pregunta a Arturo'), o('AI demo with advisor review (example)', 'Demo de IA con revisión de asesor (ejemplo)'), 'data-go="#arthur"'],
   [I.flask, o('Ask Merlin', 'Pregunta a Merlín'), o('AI demo: rebalance and risk-reward', 'Demo de IA: rebalanceo y riesgo-recompensa'), 'data-go="#merlin"'],
   [I.code, o("The Knight's Code", 'El Código del Caballero'), o('Your written rules and pledge', 'Tus reglas escritas y juramento'), 'data-go="#kcode"'],
+  [I.book, o('Squire research terminal', 'Terminal de investigación Escudero'), o('Research with example data, plugins and dashboards', 'Investiga con datos de ejemplo, complementos y tableros'), 'data-go="#research"'],
   [I.shield, o('Squire to Knight', 'De Escudero a Caballero'), o('Free lessons and Flow Fund Plus', 'Lecciones gratis y Flow Fund Plus'), 'data-go="#squire"'],
   [I.card, o('Templar card idea', 'Idea de tarjeta Templar'), o('Concept only. Join the waitlist', 'Solo concepto. Únete a la lista'), 'data-go="#templar"'],
   [I.book, o('Library', 'Biblioteca'), o('Ideas that last, for every age', 'Ideas que duran, para todas las edades'), 'data-go="#library"'],

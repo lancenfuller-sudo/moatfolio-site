@@ -37,8 +37,8 @@ Object.assign(window.MOAT_I18N.es, {
 'd.5':'Moatfolio es una herramienta educativa de Quantum Ridge Capital LLC. No ofrece asesoría de inversión personalizada. Los ejemplos son hipotéticos.'
 });
 
-Object.assign(window.MOAT_I18N.en, {'nav2.home':'Home','nav2.five':'Round Table','nav2.lab':'{lab}','nav2.owl':'{owl}','nav2.throne':'Throne','tab.home':'Home','tab.five':'Table','tab.lab':'Lab','tab.owl':'Owl','tab.throne':'Throne'});
-Object.assign(window.MOAT_I18N.es, {'nav2.home':'Inicio','nav2.five':'Mesa Redonda','nav2.lab':'{lab}','nav2.owl':'{owl}','nav2.throne':'Trono','tab.home':'Inicio','tab.five':'Mesa','tab.lab':'Lab','tab.owl':'Búho','tab.throne':'Trono'});
+Object.assign(window.MOAT_I18N.en, {'nav2.home':'Home','nav2.five':'Round Table','nav2.lab':'{lab}','nav2.owl':'{owl}','nav2.research':'Squire','tab.research':'Squire','nav2.throne':'Throne','tab.home':'Home','tab.five':'Table','tab.lab':'Lab','tab.owl':'Owl','tab.throne':'Throne'});
+Object.assign(window.MOAT_I18N.es, {'nav2.home':'Inicio','nav2.five':'Mesa Redonda','nav2.lab':'{lab}','nav2.owl':'{owl}','nav2.research':'Escudero','tab.research':'Escudero','nav2.throne':'Trono','tab.home':'Inicio','tab.five':'Mesa','tab.lab':'Lab','tab.owl':'Búho','tab.throne':'Trono'});
 
 Object.assign(window.MOAT_I18N.en, {'pm.badge':'Practice mode: simulated trades, no real money','foot.broker':'Real-money trading will be offered only through a registered broker-dealer partner. Options involve risk and are not suitable for all investors.'});
 Object.assign(window.MOAT_I18N.es, {'pm.badge':'Modo práctica: operaciones simuladas, sin dinero real','foot.broker':'El trading con dinero real se ofrecerá solo a través de un socio corredor-distribuidor registrado. Las opciones implican riesgo y no son adecuadas para todos los inversores.'});
