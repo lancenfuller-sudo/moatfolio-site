@@ -45,3 +45,6 @@ Object.assign(window.MOAT_I18N.es, {'pm.badge':'Modo práctica: operaciones simu
 
 Object.assign(window.MOAT_I18N.en, {'foot.na':'Not affiliated with Berkshire Hathaway, CFA Institute or CAIA Association. Arthur and Merlin are educational AI demos that run on an example IPS only. Quantum Ridge Capital LLC is not yet a registered investment adviser (registration pending).'});
 Object.assign(window.MOAT_I18N.es, {'foot.na':'Sin afiliación con Berkshire Hathaway, CFA Institute ni CAIA Association. Arturo y Merlín son demostraciones educativas de IA que funcionan solo con un IPS de ejemplo. Quantum Ridge Capital LLC aún no es un asesor de inversiones registrado (registro pendiente).'});
+
+Object.assign(window.MOAT_I18N.en, {'foot.partner':'A QRC company, partnered with <a href="https://flowfund.ai" target="_blank" rel="noopener">Flowfund.ai</a> <small>QRC is Quantum Ridge Capital LLC, Viera, Florida.</small>'});
+Object.assign(window.MOAT_I18N.es, {'foot.partner':'Una empresa de QRC, en alianza con <a href="https://flowfund.ai" target="_blank" rel="noopener">Flowfund.ai</a> <small>QRC es Quantum Ridge Capital LLC, Viera, Florida.</small>'});

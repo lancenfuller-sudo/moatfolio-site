@@ -112,3 +112,12 @@ body[data-vw=research] main{max-width:1440px}
 #squireTerm .sq-keys button.on code{color:#000}
 .sq-right .sq-sc th,.sq-right .sq-sc td{padding:5px 4px}.sq-right .sq-sc thead th{font-size:.66rem}
 @media(max-width:899px){.research{padding-top:24px!important}}
+
+/* footer partner line + official logos (beta) */
+.f-partners{margin:14px 0 6px}
+.f-partner{margin:0 0 4px;color:#fff;font-size:.95rem}.f-partner a{font-weight:700;color:var(--brand,#0099D6)}.f-partner small{display:block;color:var(--dim);font-size:.8rem;margin-top:2px}
+.plogos{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.plogos a{display:inline-flex;align-items:center;min-height:44px;opacity:.88;transition:opacity .2s}
+.plogos a:hover,.plogos a:focus-visible{opacity:1}
+.plogos .pl-qrc img{height:32px;width:auto}.plogos .pl-ff img{height:28px;width:auto}
+.plogos .pl-x{color:var(--dim);font-size:.9rem}

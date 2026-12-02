@@ -103,3 +103,12 @@ footer a{color:var(--gain)}
 .phone img,.gal img{height:auto}
 .btn.sm{white-space:nowrap}
 @media(max-width:560px){header.top .btn.sm{display:none}}
+
+/* partner logos (official files: QRC white logo, Flow Fund header logo) */
+.plogos{display:flex;align-items:center;gap:14px;margin:12px 0 0;flex-wrap:wrap}
+.plogos a{display:inline-flex;align-items:center;opacity:.88;transition:opacity .2s;border-radius:6px;min-height:44px}
+.plogos a:hover,.plogos a:focus-visible{opacity:1}
+.plogos .pl-qrc img{height:32px;width:auto}
+.plogos .pl-ff img{height:28px;width:auto}
+.plogos .pl-x{color:var(--mut);font-size:14px}
+footer .plogos{margin:4px 0 14px}

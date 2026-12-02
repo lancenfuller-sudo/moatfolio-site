@@ -1,5 +1,7 @@
 (function(){
 var URL_='https://moatfolio.ai/';
+/* Flow Fund links follow the page language. Flow's Spanish edition (Flow Familia) is not live yet, so ES uses the ?lang=es hand-off from Flow's EN|ES spec; change FLOW_ES to the Spanish site when it launches. */
+var FLOW_EN='https://flowfund.ai/',FLOW_ES='https://flowfund.ai/?lang=es';
 var KEY='moatfolio.lang'; // same key the beta app uses
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var T={en:{share:'Moatfolio: Build your moat. Protect your Camelot. Learn value investing in practice mode, in English and Español.',sub:'Moatfolio: Build your moat. Protect your Camelot.',copied:'Link copied.',copyfail:'Copy this link: ',thanks:'Opening your email app… nothing is stored on this site.',wlsub:'Moatfolio waitlist',wlbody:'Please add me to the Moatfolio waitlist. My email: ',ph:'you@example.com'},
@@ -12,6 +14,7 @@ function apply(l){lang=l;document.documentElement.lang=l;document.title=title[l]
  $$('[data-es]').forEach(function(e){var v=e.getAttribute(l==='es'?'data-es':'data-en');if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
  $$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
  $$('[data-beta]').forEach(function(a){a.href='beta/'+(l==='es'?'?lang=es':'')});
+ $$('a[href^="https://flowfund.ai"]').forEach(function(a){a.href=l==='es'?FLOW_ES:FLOW_EN;if(l==='es')a.setAttribute('hreflang','es');else a.removeAttribute('hreflang')});
  $$('img[data-shot]').forEach(function(i){i.src='assets/shots/'+l+'/'+i.dataset.shot+'.webp'});
  $('#wlEmail').placeholder=T[l].ph;
  var t=T[l],u=encodeURIComponent(URL_+(l==='es'?'?lang=es':'')),x=encodeURIComponent(t.share);
