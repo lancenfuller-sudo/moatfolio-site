@@ -1,6 +1,6 @@
 /* Moatfolio beta: the Investment Policy Statement (IPS) screen, "Ask Arthur" (pick pipeline) and "Ask Merlin" (rebalance + risk/reward).
    Deterministic, rules-based engines. NO LLM, NO API. They run ONLY on Arthur's EXAMPLE IPS and EXAMPLE data. Practice mode only.
-   EDUCATION ONLY: statuses read Passes / Watch / Fails. No buy/sell verdicts, no buy-below prices. Personalized picks wait for QRC registration. */
+   EDUCATION ONLY: statuses read Passes / Watch / Fails. No buy or sell verdicts, no price targets. Personalized picks wait for QRC registration. */
 (() => {
 const W = window.W, {o, money, nf, pct, esc} = W;
 const $ = id => document.getElementById(id), T = a => o(a[0], a[1]);

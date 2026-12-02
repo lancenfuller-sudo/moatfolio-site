@@ -289,7 +289,7 @@ input[type=range]::-moz-range-progress{height:4px;background:var(--hi)}
 .live-bar~main .castle-head{display:none}
 .hero,.hero-copy{min-height:0!important;height:auto!important}.hero{padding:20px 22px!important;display:block!important}.hero-copy{padding:0!important;max-width:none}
 
-/* ===== tighter Robinhood-like flow, Tron down-red, white caution ===== */
+/* ===== tighter flow, Tron down-red, white caution ===== */
 :root{--neg:#FF3B4E;--pos:#1FB3EC;--caution:#fff}
 .pill.up,.up,.al.up .g{color:var(--pos)!important}
 .pill.dn,.dn,.al.dn .g{color:var(--neg)!important}

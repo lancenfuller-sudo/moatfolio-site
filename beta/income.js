@@ -1,4 +1,4 @@
-/* Moatfolio beta: second-income projection, bar chart, and Robinhood-style dashboard line. Illustrative math only. */
+/* Moatfolio beta: second-income projection, bar chart, and dashboard line. Illustrative math only. */
 (() => {
 const W = window.W, {t, o, money, nf, pct, C} = W;
 const $ = id => document.getElementById(id);
