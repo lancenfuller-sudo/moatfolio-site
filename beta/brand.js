@@ -9,10 +9,10 @@ window.BRAND = {
   wordmark: ['moat', 'folio', '.ai'],     // lowercase Outfit wordmark: [blue, white, blue-smaller]
   domain: 'moatfolio.ai',                 // shown as "coming soon": not registered yet
   owl: {en: 'Archimedes', es: 'Arquímedes'},
-  sloganA: {en: 'Build your moat.', es: 'Construye tu foso.'},
+  sloganA: {en: 'Build your Moat.', es: 'Construye tu Foso.'},
   sloganB: {en: 'Defend your Legacy.', es: 'Defiende tu Legado.'},
-  tag2: {en: 'Get in the Flow. Then build your moat.', es: 'Entra en el Flow. Luego construye tu foso.'},
+  tag2: {en: 'Get in the Flow. Build your Moat.', es: 'Entra en el Flow. Comstruye tu Foso.'},
   arthur: {en: 'Arthur', es: 'Arturo'},      // the example demo user / role label (not a real person)
   lab: {en: 'Merlin\'s Lab', es: 'Laboratorio de Merlín'},   // feature name: risk, backtest and Black Belt live inside it
-  company: 'Quantum Ridge Capital LLC'
+  company: 'Quantum Ridge Capital RIA LLC'
 };
