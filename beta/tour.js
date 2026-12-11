@@ -43,6 +43,6 @@ W.renderTour = () => { if (W.tourOpen()) { ST = steps(); show(); } };
 document.addEventListener('click', e => { const t = e.target; if (t.id === 'tNext') next(); else if (t.id === 'tBack') back(); else if (t.id === 'tSkip') end(false); });
 document.addEventListener('keydown', e => { if (!W.tourOpen()) return; if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') back(); else if (e.key === 'Escape') end(false); });
 addEventListener('resize', () => W.tourOpen() && place()); addEventListener('scroll', () => W.tourOpen() && place(), {passive: true});
-W.initTour = () => { const q = new URLSearchParams(location.search), tq = q.get('tour'); if (tq === '0') return; if (tq === '1' || !localStorage.getItem(key())) setTimeout(() => W.startTour(false, q.get('tourstep') ? +q.get('tourstep') : 0), 1600); };
+W.initTour = () => { const q = new URLSearchParams(location.search), tq = q.get('tour'); if (tq === '0') return; if (tq === '1') setTimeout(() => W.startTour(false, q.get('tourstep') ? +q.get('tourstep') : 0), 1600); };
 W.kingArt = king;
 })();

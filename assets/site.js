@@ -4,16 +4,16 @@ var URL_='https://moatfolio.ai/';
 var FLOW_EN='https://flowfund.ai/',FLOW_ES='https://flowfund.ai/?lang=es';
 var KEY='moatfolio.lang'; // same key the beta app uses
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var T={en:{share:'Moatfolio: Build your moat. Protect your Camelot. Learn value investing in practice mode, in English and Español.',sub:'Moatfolio: Build your moat. Protect your Camelot.',copied:'Link copied.',copyfail:'Copy this link: ',thanks:'Opening your email app… nothing is stored on this site.',wlsub:'Moatfolio waitlist',wlbody:'Please add me to the Moatfolio waitlist. My email: ',ph:'you@example.com'},
-es:{share:'Moatfolio: Construye tu foso. Protege tu Camelot. Aprende a invertir con valor en modo práctica, en español e inglés.',sub:'Moatfolio: Construye tu foso. Protege tu Camelot.',copied:'Enlace copiado.',copyfail:'Copia este enlace: ',thanks:'Abriendo tu app de correo… este sitio no guarda nada.',wlsub:'Lista de espera de Moatfolio',wlbody:'Por favor agrégame a la lista de espera de Moatfolio. Mi correo: ',ph:'tu@correo.com'}};
+var T={en:{share:'Moatfolio: Build your Moat. Defend your Legacy. Learn value investing in practice mode, in English and Español.',sub:'Moatfolio: Build your Moat. Defend your Legacy.',copied:'Link copied.',copyfail:'Copy this link: ',thanks:'Opening your email app… nothing is stored on this site.',wlsub:'Moatfolio waitlist',wlbody:'Please add me to the Moatfolio waitlist. My email: ',ph:'you@example.com'},
+es:{share:'Moatfolio: Construye tu foso. Defiende tu legado. Aprende a invertir con valor en modo práctica, en español e inglés.',sub:'Moatfolio: Construye tu foso. Defiende tu legado.',copied:'Enlace copiado.',copyfail:'Copia este enlace: ',thanks:'Abriendo tu app de correo… este sitio no guarda nada.',wlsub:'Lista de espera de Moatfolio',wlbody:'Por favor agrégame a la lista de espera de Moatfolio. Mi correo: ',ph:'tu@correo.com'}};
 $$('[data-es]').forEach(function(e){e.setAttribute('data-en',e.hasAttribute('data-html')?e.innerHTML:e.textContent)});
-var title={en:'Moatfolio: Build your moat. Protect your Camelot.',es:'Moatfolio: Construye tu foso. Protege tu Camelot.'};
+var title={en:'Moatfolio: Build your Moat. Defend your Legacy.',es:'Moatfolio: Construye tu foso. Defiende tu legado.'};
 var lang='en';
 function pick(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='es')return q;try{var s=localStorage.getItem(KEY);if(s==='en'||s==='es')return s}catch(e){}return (navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en'}
 function apply(l){lang=l;document.documentElement.lang=l;document.title=title[l];
  $$('[data-es]').forEach(function(e){var v=e.getAttribute(l==='es'?'data-es':'data-en');if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
  $$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
- $$('[data-beta]').forEach(function(a){a.href='beta/'+(l==='es'?'?lang=es':'')});
+ $$('[data-beta]').forEach(function(a){var b=a.getAttribute('data-beta')||'beta/';a.href=b+(l==='es'?(b.indexOf('?')>0?'&':'?')+'lang=es':'')});
  $$('a[href^="https://flowfund.ai"]').forEach(function(a){a.href=l==='es'?FLOW_ES:FLOW_EN;if(l==='es')a.setAttribute('hreflang','es');else a.removeAttribute('hreflang')});
  $$('img[data-shot]').forEach(function(i){i.src='assets/shots/'+l+'/'+i.dataset.shot+'.webp'});
  $('#wlEmail').placeholder=T[l].ph;

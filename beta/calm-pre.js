@@ -8,5 +8,5 @@
   });
   const a = CanvasRenderingContext2D.prototype.arc;
   CanvasRenderingContext2D.prototype.arc = function (x, y, r, ...rest) { return a.call(this, x, y, Math.max(0, r), ...rest); };
-  try { if (localStorage.getItem('moatfolio.theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  try { if (false) document.documentElement.classList.add('light'); } catch (e) {}
 })();

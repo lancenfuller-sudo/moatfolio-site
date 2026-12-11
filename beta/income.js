@@ -18,9 +18,9 @@ W.calcIncome = () => { const p = inp(); $('outYield').textContent = pct(p.y); $(
  $('milestones').innerHTML = ms.length ? ms.join('') : `<span>${t('inc.keep')}</span>`;
  drawIncome(rows); W.drawDash(); W.renderThrone && W.renderThrone(); W.renderLegacy && W.renderLegacy(); };
 function drawIncome(rows) { const {c, w, h} = W.prep($('incomeChart')), pad = {l: 52, r: 10, t: 16, b: 26}, mx = Math.max(...rows.map(r => r.inc)) * 1.1 || 1, bw = (w - pad.l - pad.r) / rows.length;
- c.font = '10px Outfit, sans-serif'; c.fillStyle = C.slate; c.strokeStyle = 'rgba(111,227,255,.08)';
+ c.font = '10px Outfit, sans-serif'; c.fillStyle = C.slate; c.strokeStyle = 'rgba(7,112,137,0.08)';
  for (let i = 0; i <= 4; i++) { const y = pad.t + i / 4 * (h - pad.t - pad.b); c.beginPath(); c.moveTo(pad.l, y); c.lineTo(w - pad.r, y); c.stroke(); c.fillText(money(mx * (1 - i / 4)), 2, y + 3); }
- rows.forEach((r, i) => { const bh = r.inc / mx * (h - pad.t - pad.b), x = pad.l + i * bw + bw * .18, y = h - pad.b - bh; const g = c.createLinearGradient(0, y, 0, h - pad.b); g.addColorStop(0, C.ice); g.addColorStop(.25, C.cyan); g.addColorStop(1, 'rgba(10,79,107,.35)'); c.fillStyle = g; c.shadowColor = C.cyan; c.shadowBlur = i === rows.length - 1 ? 18 : 6; c.fillRect(x, y, bw * .64, bh); c.shadowBlur = 0;
+ rows.forEach((r, i) => { const bh = r.inc / mx * (h - pad.t - pad.b), x = pad.l + i * bw + bw * .18, y = h - pad.b - bh; const g = c.createLinearGradient(0, y, 0, h - pad.b); g.addColorStop(0, C.ice); g.addColorStop(.25, C.cyan); g.addColorStop(1, 'rgba(191,232,249,0.35)'); c.fillStyle = g; c.shadowColor = C.cyan; c.shadowBlur = i === rows.length - 1 ? 18 : 6; c.fillRect(x, y, bw * .64, bh); c.shadowBlur = 0;
   if (rows.length <= 20 || i % 5 === 4 || i === 0) { c.fillStyle = C.slate; c.fillText(r.yr, x + bw * .32 - 4, h - 8); } });
 }
 W.drawDash = () => {};

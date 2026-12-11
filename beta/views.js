@@ -17,7 +17,10 @@ const I = {
 /* ---- structure ---- */
 const P = (id, title, els) => ({id, title, els});
 const DEF = {
- home: {pages: [P('main', null, ['.castle-head', '#dash', '#homeCards', '#home'])]},
+ home: {pages: [P('main', null, ['#simpleHome'])]},
+ learn: {pages: [P('main', null, ['#learnBox'])]},
+ adv: {pages: [P('main', null, ['#advMenu'])]},
+ castle: {pages: [P('main', null, ['.castle-head', '#dash', '#homeCards', '#home'])]},
  five: {pages: [P('table', () => o('Candidates', 'Candidatos'), ['#five .five-layout', '#five .table-wrap']), P('council', () => o('Knights & Score', 'Caballeros y Puntaje'), ['#council']), P('method', () => o('How it works', 'Cómo funciona'), ['#five .method']), P('arthur', () => o('Ask Arthur', 'Pregunta a Arturo'), ['#arthur'])]},
  lab: {pages: [P('merlin', () => o('Ask Merlin', 'Pregunta a Merlín'), ['#merlin']), P('risk', () => o('Risk', 'Riesgo'), ['#riskLab']), P('backtest', () => o('Backtest', 'Backtest'), ['#backtest']), P('grail', () => o('Balance', 'Equilibrio'), ['#grail']), P('blackbelt', () => o('Black Belt', 'Cinturón Negro'), ['#blackbelt']), P('formulas', () => o('Formulas', 'Fórmulas'), ['#lab .cards-h', '#labTabs', '#labGrid', '#lab > .fine'])]},
  owl: {pages: [P('news', () => o('News', 'Noticias'), ['#watch']), P('ask', () => o('Ask the owl', 'Pregunta al búho'), ['#owl'])]},
@@ -25,7 +28,7 @@ const DEF = {
  throne: {pages: [P('menu', null, ['#acctMenu']), P('throne', null, ['#throne']), P('income', null, ['#income']), P('legacy', null, ['#avalon']), P('learn', null, ['#squire']), P('templar', null, ['#templar']), P('practice', null, ['#practice']), P('ips', null, ['#ips']), P('library', null, ['#library']), P('about', null, ['#why', '#compare', '#family'])]}
 };
 const SEG = ['five', 'lab', 'owl'];           // views that show a segmented page switcher
-const cur = {home: 'main', five: 'table', lab: 'risk', owl: 'news', research: 'main', throne: 'menu'};
+const cur = {home: 'main', learn: 'main', adv: 'main', castle: 'main', five: 'table', lab: 'risk', owl: 'news', research: 'main', throne: 'menu'};
 let view = 'home';
 const els = p => p.els.flatMap(qa);
 function build() {
@@ -52,7 +55,7 @@ function pageOf(el) { // which {view,page} shows this element?
 }
 function apply() {
  qa('[data-view]').forEach(e => { if (e.tagName === 'A' || e.tagName === 'BUTTON') return; const on = e.dataset.view === view; e.classList.toggle('v-on', on); if (e.dataset.page) e.classList.toggle('p-on', on && e.dataset.page === cur[view]); });
- qa('a[data-view]').forEach(a => { const on = a.dataset.view === view; a.classList.toggle('active', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+ qa('a[data-view]').forEach(a => { const on = a.dataset.view === view || (a.dataset.view === 'adv' && !['home', 'learn', 'adv'].includes(view)); a.classList.toggle('active', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
  document.body.dataset.vw = view; document.body.dataset.pg = cur[view];
  segs(); document.body.classList.toggle('acct-sub', view === 'throne' && cur.throne !== 'menu');
  backLabels();
@@ -68,7 +71,7 @@ function go(v, p, scrollTo) {
  W.dispatchView && W.dispatchView(v, cur[v]);
 }
 W.showFor = sel => { const el = q1(sel); if (!el) return; const r = pageOf(el); if (r && (r.v !== view || r.p !== cur[view])) { view = r.v; cur[r.v] = r.p; apply(); qa('.reveal').forEach(e => e.classList.add('in')); try { W.renderAll && W.renderAll(); } catch (e) {} } };
-W.gotoId = id => { const el = $(id) || q1('#' + CSS.escape(id)); if (!el) return false; const r = pageOf(el); if (!r) return false; const isSec = el.matches('section[data-view]') || el.id === 'home'; go(r.v, r.p, isSec ? null : el); return true; };
+W.gotoId = id => { const el = $(id) || q1('#' + CSS.escape(id)); if (!el) return false; const r = pageOf(el); if (!r) return false; const isSec = el.matches('section[data-view]') || el.id === 'home' || el.id === 'simpleHome'; go(r.v, r.p, isSec ? null : el); return true; };
 W.goView = (v, p) => go(v, p);
 /* ---- menus ---- */
 const row = (icon, title, sub, attr) => `<button type="button" class="mrow" ${attr}><span class="mi">${ic(icon)}</span><span class="mt"><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="mc">${ic(I.chev)}</span></button>`;
@@ -106,7 +109,7 @@ function menus() {
 }
 function refresh() { menus(); segs(); backLabels(); }
 /* ---- theme ---- */
-function theme(light) { document.documentElement.classList.toggle('light', light); try { localStorage.setItem('moatfolio.theme', light ? 'light' : 'dark'); } catch (e) {} const m = q1('meta[name=theme-color]'); if (m) m.content = light ? '#ffffff' : '#000000'; W.renderAll && W.renderAll(); window.dispatchEvent(new Event('resize')); }
+function theme(light) { document.documentElement.classList.toggle('light', light); try { localStorage.setItem('moatfolio.theme', light ? 'light' : 'dark'); } catch (e) {} const m = q1('meta[name=theme-color]'); if (m) m.content = light ? '#0B1620' : '#F7F4EE'; W.renderAll && W.renderAll(); window.dispatchEvent(new Event('resize')); }
 /* ---- events ---- */
 document.addEventListener('click', e => {
  const t = e.target;

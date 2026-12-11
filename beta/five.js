@@ -34,9 +34,9 @@ W.allCands = () => st.cands;
 const save = () => localStorage.setItem(KEY, JSON.stringify(st));
 W.picks = () => st.picks.map(tk => st.cands.find(c => c.ticker === tk)).filter(Boolean);
 const nm = c => esc(L(c.name) || c.ticker);
-const ring = (s, v) => { const col = v === 'g' ? C.brand : v === 'y' ? '#4F7FA8' : C.neg, R = 22, L2 = 2 * Math.PI * R; return `<div class="ring-score"><svg viewBox="0 0 52 52"><circle class="bgc" cx="26" cy="26" r="${R}"/><circle class="fg" cx="26" cy="26" r="${R}" style="color:${col};stroke:${col}" stroke-dasharray="${L2}" stroke-dashoffset="${L2 * (1 - s / 100)}"/></svg><b>${s}</b></div>`; };
+const ring = (s, v) => { const col = v === 'g' ? C.brand : v === 'y' ? '#0077B3' : C.neg, R = 22, L2 = 2 * Math.PI * R; return `<div class="ring-score"><svg viewBox="0 0 52 52"><circle class="bgc" cx="26" cy="26" r="${R}"/><circle class="fg" cx="26" cy="26" r="${R}" style="color:${col};stroke:${col}" stroke-dasharray="${L2}" stroke-dashoffset="${L2 * (1 - s / 100)}"/></svg><b>${s}</b></div>`; };
 function donut() { const cv = document.getElementById('donut'); if (!cv) return; const {c, w, h} = W.prep(cv), ps = W.picks(), cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 14;
- c.lineWidth = 18; c.strokeStyle = 'rgba(111,227,255,.08)'; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke();
+ c.lineWidth = 18; c.strokeStyle = 'rgba(7,112,137,0.08)'; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke();
  const tot = ps.reduce((s, p) => s + W.score(p).s, 0); let a = -Math.PI / 2;
  ps.forEach((p, i) => { const sw = W.score(p).s / tot * Math.PI * 2; c.beginPath(); c.arc(cx, cy, R, a + .03, a + sw - .03); c.strokeStyle = SLICE[i % 5]; c.shadowColor = SLICE[i % 5]; c.shadowBlur = 14; c.lineCap = 'round'; c.stroke(); c.shadowBlur = 0; a += sw; });
  document.getElementById('donutN').textContent = ps.length; }

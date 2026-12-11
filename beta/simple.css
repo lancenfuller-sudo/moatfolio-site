@@ -1,0 +1,41 @@
+/* Beginner-first layer: light, airy, big text */
+#btnTheme,[data-act="theme"]{display:none!important}
+html,body{background:#F7F4EE;color:#0B1620}
+.sm-wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px;font-size:18px;line-height:1.6;color:#0B1620}
+.sm-wrap:not(.v-on){display:none}
+.sm-hello{padding:18px 4px 8px}
+.sm-hello h1{font-family:Michroma,system-ui,sans-serif;font-size:clamp(22px,5vw,32px);line-height:1.3;margin:0 0 10px;color:#0B1620;letter-spacing:.01em}
+.sm-hello p{font-size:19px;margin:0 0 14px;color:#2B3A47}
+.sm-card{background:#fff;border:1px solid #E5E0D6;border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 6px 24px rgba(11,22,32,.06)}
+.sm-card h2{font-family:Michroma,system-ui,sans-serif;font-size:clamp(17px,3.6vw,21px);line-height:1.35;margin:6px 0 8px;color:#0B1620}
+.sm-card p{margin:0 0 12px;color:#2B3A47}
+.sm-tag{display:inline-block;font-size:14px;font-weight:700;color:#0077B3;background:#E6F5FB;border-radius:999px;padding:3px 12px}
+.sm-btn{font:inherit;font-weight:700;font-size:18px;border:0;border-radius:999px;padding:13px 24px;background:#0099D6;color:#fff;cursor:pointer;min-height:48px}
+.sm-btn:hover{background:#0087BE}.sm-btn[disabled]{opacity:.4;cursor:default}
+.sm-btn.ghost{background:#fff;color:#0B1620;border:2px solid #0099D6}
+.sm-start{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#E6F5FB,#fff)}
+.sm-start>div{flex:1 1 280px}
+.sm-prog{height:10px;background:#E8E4DC;border-radius:9px;overflow:hidden;margin-top:6px}.sm-prog i{display:block;height:100%;background:#0099D6;border-radius:9px}
+.sm-big{text-align:center}.sm-big small{font-size:17px;color:#2B3A47}
+.sm-big b{display:block;font-size:clamp(44px,11vw,64px);line-height:1.15;color:#0B1620;margin:6px 0;font-variant-numeric:tabular-nums}
+.sm-list{list-style:none;margin:10px 0;padding:0}
+.sm-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #EEE9E0}
+.sm-list li b{display:block}.sm-list small{display:block;font-size:16px;color:#4A5966}
+.sm-castles{white-space:nowrap;font-size:22px;letter-spacing:2px}.sm-castles i{font-style:normal;color:#D6D1C7}.sm-castles i.on{color:#0099D6}
+.sm-note,.sm-fine{font-size:16px!important;color:#4A5966!important}
+.sm-fine{text-align:center;margin:18px 8px}
+.sm-mix>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,140px) 46px;gap:10px;align-items:center;padding:8px 0}
+.sm-mix small{color:#4A5966;font-size:15px}.sm-mix i{height:12px;background:#EEE9E0;border-radius:9px;overflow:hidden}.sm-mix em{display:block;height:100%;background:#0099D6;border-radius:9px;max-width:100%}
+.sm-mix>div>b{text-align:right}
+.sm-guides button,.sm-advlist button{display:block;width:100%;text-align:left;font:inherit;background:#F7F4EE;border:1px solid #E5E0D6;border-radius:16px;padding:14px 16px;margin:10px 0;cursor:pointer;color:#0B1620;position:relative}
+.sm-guides small,.sm-advlist small{display:block;font-size:16px;color:#4A5966}
+.sm-advlist button{padding-right:40px}.sm-advlist span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:26px;color:#0099D6}
+.sm-guides button:hover,.sm-advlist button:hover{border-color:#0099D6}
+.sm-lnav{display:flex;gap:10px;justify-content:center;margin:8px 0}
+.sm-lnav button{width:44px;height:44px;border-radius:50%;border:2px solid #D6D1C7;background:#fff;font:inherit;font-weight:700;color:#0B1620;cursor:pointer}
+.sm-lnav button.on{border-color:#0099D6;background:#0099D6;color:#fff}.sm-lnav button.done:not(.on){border-color:#0099D6;color:#0077B3}
+.sm-lesson{min-height:340px;display:flex;flex-direction:column;padding:28px 24px}
+.sm-lesson h2{font-size:clamp(20px,4.6vw,28px);margin:18px 0 12px}
+.sm-lp{font-size:20px!important;line-height:1.65;flex:1}
+.sm-dots{display:flex;gap:8px;justify-content:center;margin:14px 0}.sm-dots i{width:10px;height:10px;border-radius:50%;background:#D6D1C7}.sm-dots i.on{background:#0099D6;width:26px;border-radius:9px}
+.sm-lbtns{display:flex;gap:12px;justify-content:space-between}.sm-lbtns .sm-btn{flex:1}

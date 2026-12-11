@@ -48,3 +48,5 @@ Object.assign(window.MOAT_I18N.es, {'foot.na':'Sin afiliación con Berkshire Hat
 
 Object.assign(window.MOAT_I18N.en, {'foot.partner':'A QRC company, partnered with <a href="https://flowfund.ai" target="_blank" rel="noopener">Flowfund.ai</a> <small>QRC is Quantum Ridge Capital LLC, Viera, Florida.</small>'});
 Object.assign(window.MOAT_I18N.es, {'foot.partner':'Una empresa de QRC, en alianza con <a href="https://flowfund.ai" target="_blank" rel="noopener">Flowfund.ai</a> <small>QRC es Quantum Ridge Capital LLC, Viera, Florida.</small>'});
+Object.assign(window.MOAT_I18N.en, {'nav2.learn':'Learn','tab.learn':'Learn','nav2.adv':'Advanced','tab.adv':'Advanced'});
+Object.assign(window.MOAT_I18N.es, {'nav2.learn':'Aprende','tab.learn':'Aprende','nav2.adv':'Avanzado','tab.adv':'Avanzado'});

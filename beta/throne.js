@@ -6,21 +6,21 @@ const A = () => o('Arthur', 'Arturo');
 const vname = v => v === 'buy' ? o('Passes', 'Pasa') : v === 'hold' ? o('Watch', 'Vigilar') : o('Fails', 'No pasa');
 const TIERS = ['av.t1', 'av.t2', 'av.t3', 'av.t4'];
 const throneSvg = () => `<svg viewBox="0 0 200 270" class="throne-svg" role="img" aria-label="${esc(o('A glowing cyan throne (original artwork)', 'Un trono cian brillante (arte original)'))}"><defs>
- <linearGradient id="thS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DFFFFF"/><stop offset=".45" stop-color="#0099D6"/><stop offset="1" stop-color="#0096C7"/></linearGradient>
- <linearGradient id="thF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FE3FF" stop-opacity=".42"/><stop offset=".55" stop-color="#0A4F6B" stop-opacity=".5"/><stop offset="1" stop-color="#021018" stop-opacity=".9"/></linearGradient>
+ <linearGradient id="thS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#067474"/><stop offset=".45" stop-color="#0099D6"/><stop offset="1" stop-color="#0096C7"/></linearGradient>
+ <linearGradient id="thF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#077089" stop-opacity=".42"/><stop offset=".55" stop-color="#BFE8F9" stop-opacity=".5"/><stop offset="1" stop-color="#F1F9FE" stop-opacity=".9"/></linearGradient>
  <radialGradient id="thG" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#0099D6" stop-opacity=".55"/><stop offset="1" stop-color="#0099D6" stop-opacity="0"/></radialGradient>
  <filter id="thGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
  <ellipse cx="100" cy="252" rx="92" ry="16" fill="url(#thG)"/>
  <g filter="url(#thGlow)" stroke="url(#thS)" stroke-width="2.2" stroke-linejoin="round" fill="url(#thF)">
   <path d="M58 226 V74 Q58 42 100 20 Q142 42 142 74 V226 Z"/>
   <path d="M46 226 V84 L53 64 L60 84 V226 Z"/><path d="M140 226 V84 L147 64 L154 84 V226 Z"/>
-  <path d="M100 2 L107 14 L100 26 L93 14 Z" fill="#DFFFFF"/>
+  <path d="M100 2 L107 14 L100 26 L93 14 Z" fill="#067474"/>
   <path d="M34 168 Q34 160 42 160 H62 V218 H34 Z"/><path d="M166 168 Q166 160 158 160 H138 V218 H166 Z"/>
   <path d="M50 190 H150 V218 H50 Z"/>
   <path d="M22 226 H178 V240 H22 Z"/><path d="M10 240 H190 V254 H10 Z"/></g>
- <g fill="none" stroke="rgba(223,255,255,.7)" stroke-width="1.4" stroke-linecap="round"><path d="M72 226 V80 Q72 56 100 40 Q128 56 128 80 V226"/><path d="M100 40 V190"/><path d="M84 110 Q100 96 116 110"/><path d="M82 150 Q100 136 118 150"/></g>
- <g fill="#DFFFFF" opacity=".9"><circle cx="100" cy="112" r="3.4"/><circle cx="100" cy="152" r="3.4"/></g>
- <path d="M50 190 H150" stroke="#DFFFFF" stroke-width="1.4" opacity=".6"/></svg>`;
+ <g fill="none" stroke="rgba(6,116,116,0.7)" stroke-width="1.4" stroke-linecap="round"><path d="M72 226 V80 Q72 56 100 40 Q128 56 128 80 V226"/><path d="M100 40 V190"/><path d="M84 110 Q100 96 116 110"/><path d="M82 150 Q100 136 118 150"/></g>
+ <g fill="#067474" opacity=".9"><circle cx="100" cy="112" r="3.4"/><circle cx="100" cy="152" r="3.4"/></g>
+ <path d="M50 190 H150" stroke="#067474" stroke-width="1.4" opacity=".6"/></svg>`;
 function legacyMini() { const L2 = W.legacyCalc ? W.legacyCalc() : null; if (!L2) return ''; return `<div class="mini"><small>${o(`${A()}'s Legacy for his son`, `El legado de ${A()} para su hijo`)}</small><b>${money(L2.val)}</b><span class="muted small">${o(`of a ${money(L2.goal)} goal in ${L2.years} years`, `de una meta de ${money(L2.goal)} en ${L2.years} años`)} · <span class="vote hold">${esc(L2.tierName)}</span></span><div class="bar"><i style="width:${Math.round(Math.min(1, L2.pct) * 100)}%"></i></div></div>`; }
 function ago(ts) { const d = Math.max(0, Math.round((Date.now() - ts) / 864e5)); return d === 0 ? o('today', 'hoy') : o(`${d}d ago`, `hace ${d} d`); }
 W.renderThrone = () => { const box = $('throneBox'); if (!box || !W.camelot) return;
@@ -30,7 +30,7 @@ W.renderThrone = () => { const box = $('throneBox'); if (!box || !W.camelot) ret
  const sessions = ['post', 'mkt', 'pre'], al = []; sessions.forEach(s => W.alerts(ps, s).forEach(a => al.push({...a, s2: s}))); al.sort((a, b) => Math.abs(b.s) - Math.abs(a.s)); const top = al.slice(0, 4);
  const sesN = {pre: o('Pre-market', 'Premercado'), mkt: o('Market hours', 'Mercado'), post: o('After hours', 'Después del cierre')};
  const log = W.callLog().slice(0, 4), callsDemo = !W.calls().length;
- const ring = (v, size = 150) => { const R = 58, Cc = 2 * Math.PI * R; return `<svg viewBox="0 0 140 140" width="${size}" height="${size}" class="big-ring"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(111,227,255,.12)" stroke-width="11"/><circle cx="70" cy="70" r="${R}" fill="none" stroke="#0099D6" stroke-width="11" stroke-linecap="round" stroke-dasharray="${Cc}" stroke-dashoffset="${Cc * (1 - v / 100)}" transform="rotate(-90 70 70)" style="filter:drop-shadow(0 0 8px #0099D6)"/><text x="70" y="78" text-anchor="middle" font-size="38" font-weight="800" fill="#DFFFFF" style="font-family:Orbitron,sans-serif">${Math.round(v)}</text><text x="70" y="98" text-anchor="middle" font-size="9.5" fill="#9FB2C4" letter-spacing="2">/ 100</text></svg>`; };
+ const ring = (v, size = 150) => { const R = 58, Cc = 2 * Math.PI * R; return `<svg viewBox="0 0 140 140" width="${size}" height="${size}" class="big-ring"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(7,112,137,0.12)" stroke-width="11"/><circle cx="70" cy="70" r="${R}" fill="none" stroke="#0099D6" stroke-width="11" stroke-linecap="round" stroke-dasharray="${Cc}" stroke-dashoffset="${Cc * (1 - v / 100)}" transform="rotate(-90 70 70)" style="filter:drop-shadow(0 0 8px #0099D6)"/><text x="70" y="78" text-anchor="middle" font-size="38" font-weight="800" fill="#067474" style="font-family:Orbitron,sans-serif">${Math.round(v)}</text><text x="70" y="98" text-anchor="middle" font-size="9.5" fill="#3B4E60" letter-spacing="2">/ 100</text></svg>`; };
  const step = W.ARTHUR.step, STEPS = [o('Squire', 'Escudero'), o('Knight', 'Caballero'), 'Galahad', 'Pendragon'];
  box.innerHTML = `<div class="section-head reveal in"><p class="eyebrow">${o('The King\'s Throne · Arthur\'s command seat', 'El Trono del Rey · El asiento de mando de Arturo')}</p><h2>${o(`${A()}\'s throne room`, `La sala del trono de ${A()}`)}</h2><p class="sub">${o(`Arthur's goals, his example holdings, the checklist results, {owl}'s latest alerts and every reflection he has written, on one screen. ${A()} is our example user: everything here is EXAMPLE data.`, `Las metas de Arturo, sus posiciones de ejemplo, los resultados de la lista, las últimas alertas de {owl} y cada reflexión que ha escrito, en una sola pantalla. ${A()} es nuestro usuario de ejemplo: todo aquí son datos de EJEMPLO.`)}</p></div>
  <div class="throne-layout"><div class="glass throne-art"><div class="halo"></div>${throneSvg()}<div class="crest"><span class="tag-ex">${o('EXAMPLE USER', 'USUARIO DE EJEMPLO')}</span><b>${o(`King ${A()}`, `Rey ${A()}`)}</b><small>${o('Head of the Round Table', 'Cabeza de la Mesa Redonda')}</small></div></div>
