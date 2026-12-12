@@ -14,6 +14,5 @@ window.BRAND = {
   tag2: {en: 'Get in the Flow. Build your Moat.', es: 'Entra en el Flow. Construye tu Foso.'},
   arthur: {en: 'Arthur', es: 'Arturo'},      // the example demo user / role label (not a real person)
   lab: {en: 'Merlin\'s Lab', es: 'Laboratorio de Merlín'},   // feature name: risk, backtest and Black Belt live inside it
-  company: 'Quantum Ridge Capital LLC',
-  SHOW_PLUS: false                        // Plus section (Moatfolio Plus / Flow Fund Plus). Set to true to show it on the landing page and in the beta.
+  company: 'Quantum Ridge Capital LLC'
 };

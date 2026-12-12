@@ -49,13 +49,8 @@ html,body{background:#F7F4EE;color:#0B1620}
 .sm-moatrow{display:flex;align-items:center;gap:14px;background:#E6F5FB;border-radius:16px;padding:10px 16px;margin:6px 0 10px;font-weight:600}
 .sm-moatrow .sm-moat{flex-direction:row;gap:12px}
 @media (max-width:560px){.sm-mix>div{grid-template-columns:minmax(0,1fr) 48px;grid-template-areas:"a c" "b b"}.sm-mix>div>span{grid-area:a}.sm-mix>div>b{grid-area:c;align-self:start}.sm-mix>div>i{grid-area:b}}
-/* Plus */
-.plusbox{max-width:860px;margin:26px auto 18px;padding:20px 22px;background:#fff;border:1px solid #E5E0D6;border-radius:22px;text-align:center;color:#0B1620}
-.soon{display:inline-block;background:#FFF3D6;color:#7A5200;border:1px solid #F0D79A;border-radius:999px;padding:3px 14px;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.plustxt{font-size:18px;font-weight:600;margin:12px 0 4px}
-.plusria{font-size:15px;color:#4A5966;margin:0 0 14px}
+.brandbox{max-width:860px;margin:26px auto 18px;padding:20px 22px;background:#fff;border:1px solid #E5E0D6;border-radius:22px;text-align:center;color:#0B1620}
 .brandlinks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .brandlinks a{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:140px;min-height:72px;padding:10px 14px;background:#F7F4EE;border:1px solid #E5E0D6;border-radius:16px;text-decoration:none}
 .brandlinks img{height:30px!important;width:auto!important}
 .brandlinks small{font-size:14px;color:#0077B3;font-weight:600}
-.plus-text[hidden]{display:none!important}

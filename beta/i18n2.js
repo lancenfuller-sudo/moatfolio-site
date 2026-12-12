@@ -50,5 +50,4 @@ Object.assign(window.MOAT_I18N.en, {'foot.partner':'A QRC company, partnered wit
 Object.assign(window.MOAT_I18N.es, {'foot.partner':'Una empresa de QRC, en alianza con <a href="https://flowfund.ai" target="_blank" rel="noopener">Flowfund.ai</a> <small>QRC es Quantum Ridge Capital LLC, Viera, Florida.</small>'});
 Object.assign(window.MOAT_I18N.en, {'nav2.learn':'Learn','tab.learn':'Learn','nav2.adv':'Advanced','tab.adv':'Advanced'});
 Object.assign(window.MOAT_I18N.es, {'nav2.learn':'Aprende','tab.learn':'Aprende','nav2.adv':'Avanzado','tab.adv':'Avanzado'});
-Object.assign(window.MOAT_I18N.en, {'plus.soon':'Coming soon','plus.text':"Moatfolio Plus and Flow Fund Plus: one-on-one help from a real QRC advisor, coming once QRC's registration is approved.",'plus.pending':'(registration pending)'});
-Object.assign(window.MOAT_I18N.es, {'plus.soon':'Próximamente','plus.text':'Moatfolio Plus y Flow Fund Plus: ayuda personal de un asesor real de QRC, disponible cuando se apruebe el registro de QRC.','plus.pending':'(registro pendiente)'});
+

@@ -98,7 +98,7 @@ function menus() {
   [I.flask, o('Ask Merlin', 'Pregunta a Merlín'), o('AI demo: rebalance and risk-reward', 'Demo de IA: rebalanceo y riesgo-recompensa'), 'data-go="#merlin"'],
   [I.code, o("The Knight's Code", 'El Código del Caballero'), o('Your written rules and pledge', 'Tus reglas escritas y juramento'), 'data-go="#kcode"'],
   [I.book, o('Squire research terminal', 'Terminal de investigación Escudero'), o('Research with example data, plugins and dashboards', 'Investiga con datos de ejemplo, complementos y tableros'), 'data-go="#research"'],
-  [I.shield, o('Squire to Knight', 'De Escudero a Caballero'), o('Free lessons and Flow Fund Plus', 'Lecciones gratis y Flow Fund Plus'), 'data-go="#squire"'],
+  [I.shield, o('Squire to Knight', 'De Escudero a Caballero'), o('Free lessons', 'Lecciones gratis'), 'data-go="#squire"'],
   [I.card, o('Templar card idea', 'Idea de tarjeta Templar'), o('Concept only. Join the waitlist', 'Solo concepto. Únete a la lista'), 'data-go="#templar"'],
   [I.book, o('Library', 'Biblioteca'), o('Ideas that last, for every age', 'Ideas que duran, para todas las edades'), 'data-go="#library"'],
   [I.info, o('About Moatfolio', 'Acerca de Moatfolio'), o('Why it exists, and Flow Fund', 'Por qué existe, y Flow Fund'), 'data-go="#why"']].map(r => row(...r)).join('')}</div>
