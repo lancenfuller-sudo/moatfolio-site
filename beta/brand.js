@@ -11,8 +11,8 @@ window.BRAND = {
   owl: {en: 'Archimedes', es: 'Arquímedes'},
   sloganA: {en: 'Build your Moat.', es: 'Construye tu Foso.'},
   sloganB: {en: 'Defend your Legacy.', es: 'Defiende tu Legado.'},
-  tag2: {en: 'Get in the Flow. Build your Moat.', es: 'Entra en el Flow. Comstruye tu Foso.'},
+  tag2: {en: 'Get in the Flow. Build your Moat.', es: 'Entra en el Flow. Construye tu Foso.'},
   arthur: {en: 'Arthur', es: 'Arturo'},      // the example demo user / role label (not a real person)
   lab: {en: 'Merlin\'s Lab', es: 'Laboratorio de Merlín'},   // feature name: risk, backtest and Black Belt live inside it
-  company: 'Quantum Ridge Capital RIA LLC'
+  company: 'Quantum Ridge Capital LLC'
 };
