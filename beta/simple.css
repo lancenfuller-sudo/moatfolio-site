@@ -48,3 +48,4 @@ html,body{background:#F7F4EE;color:#0B1620}
 .sm-moat b{font-size:15px;color:#0B1620}
 .sm-moatrow{display:flex;align-items:center;gap:14px;background:#E6F5FB;border-radius:16px;padding:10px 16px;margin:6px 0 10px;font-weight:600}
 .sm-moatrow .sm-moat{flex-direction:row;gap:12px}
+@media (max-width:560px){.sm-mix>div{grid-template-columns:minmax(0,1fr) 48px;grid-template-areas:"a c" "b b"}.sm-mix>div>span{grid-area:a}.sm-mix>div>b{grid-area:c;align-self:start}.sm-mix>div>i{grid-area:b}}
