@@ -32,3 +32,12 @@ if(navigator.share){var n=$('#nativeShare');n.classList.remove('hide');n.addEven
 $('#wl').addEventListener('submit',function(e){e.preventDefault();var em=$('#wlEmail').value.trim();if(!em)return;
  location.href='mailto:lfuller@quantumridgecapital.com?subject='+encodeURIComponent(T[lang].wlsub)+'&body='+encodeURIComponent(T[lang].wlbody+em);toast(T[lang].thanks)});
 })();
+/* Plus section is hidden unless BRAND.SHOW_PLUS is true (beta/brand.js). */
+(function(){var on=!!(window.BRAND&&window.BRAND.SHOW_PLUS===true);document.querySelectorAll('[data-plus]').forEach(function(e){e.hidden=!on})})();
+/* Spanish screen-reader labels */
+(function(){var q=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+q('[data-aria-es]').forEach(function(e){if(!e.hasAttribute('data-aria-en'))e.setAttribute('data-aria-en',e.getAttribute('aria-label')||'')});
+function ariaLang(l){q('[data-aria-es]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute(l==='es'?'data-aria-es':'data-aria-en'))})}
+ariaLang(document.documentElement.lang);
+q('.lang button').forEach(function(b){b.addEventListener('click',function(){ariaLang(b.dataset.lang)})});
+})();

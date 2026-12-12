@@ -10,3 +10,5 @@ new MutationObserver(sched).observe(document.body, {childList: true, subtree: tr
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.lang button, [data-lang]')) setTimeout(fix, 60); }, true);
 fix();
 })();
+/* Plus section is hidden unless BRAND.SHOW_PLUS is true (brand.js). */
+(() => { const on = !!(window.BRAND && window.BRAND.SHOW_PLUS === true); document.querySelectorAll('[data-plus]').forEach(e => { e.hidden = !on; }); })();
