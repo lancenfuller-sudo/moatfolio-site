@@ -1,7 +1,7 @@
 (function(){
 var URL_='https://moatfolio.ai/';
 /* Flow Fund links follow the page language. Flow's Spanish edition (Flow Familia) is not live yet, so ES uses the ?lang=es hand-off from Flow's EN|ES spec; change FLOW_ES to the Spanish site when it launches. */
-var FLOW_EN='https://flowfund.ai/',FLOW_ES='https://flowfund.ai/?lang=es';
+var FLOW_EN='https://flowfund.ai/',FLOW_ES='https://flowfund.ai/es/';
 var KEY='moatfolio.lang'; // same key the beta app uses
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var T={en:{share:'Moatfolio: Build your Moat. Defend your Legacy. Learn value investing in practice mode, in English and Español.',sub:'Moatfolio: Build your Moat. Defend your Legacy.',copied:'Link copied.',copyfail:'Copy this link: ',thanks:'Opening your email app… nothing is stored on this site.',wlsub:'Moatfolio waitlist',wlbody:'Please add me to the Moatfolio waitlist. My email: ',ph:'you@example.com'},
