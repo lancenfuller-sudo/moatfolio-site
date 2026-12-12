@@ -39,3 +39,12 @@ html,body{background:#F7F4EE;color:#0B1620}
 .sm-lp{font-size:20px!important;line-height:1.65;flex:1}
 .sm-dots{display:flex;gap:8px;justify-content:center;margin:14px 0}.sm-dots i{width:10px;height:10px;border-radius:50%;background:#D6D1C7}.sm-dots i.on{background:#0099D6;width:26px;border-radius:9px}
 .sm-lbtns{display:flex;gap:12px;justify-content:space-between}.sm-lbtns .sm-btn{flex:1}
+/* Moat width visual: the ring around the castle square is the moat; thicker = wider */
+.sm-moat{display:inline-flex;flex-direction:column;align-items:center;gap:2px;flex:none;min-width:64px}
+.sm-moat i{display:block;width:18px;height:18px;background:#0B1620;border-radius:4px;outline:3px solid #7CC8EA;outline-offset:2px;margin:6px}
+.sm-moat.w-med i{outline-width:6px;outline-offset:3px}
+.sm-moat.w-wide i{outline-width:10px;outline-offset:3px}
+.sm-moat.w-narrow i{outline-width:2px}
+.sm-moat b{font-size:15px;color:#0B1620}
+.sm-moatrow{display:flex;align-items:center;gap:14px;background:#E6F5FB;border-radius:16px;padding:10px 16px;margin:6px 0 10px;font-weight:600}
+.sm-moatrow .sm-moat{flex-direction:row;gap:12px}
