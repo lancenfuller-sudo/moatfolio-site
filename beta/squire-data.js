@@ -1,17 +1,17 @@
 /* Moatfolio beta: Squire research data. EXAMPLE DATA, NOT LIVE.
-   Camelot four (LMT, BRK.B, ADBE, JNJ): rounded approximations of public annual figures (company 10-K filings on SEC EDGAR;
+   Camelot four (KO, BRK.B, ADBE, JNJ): rounded approximations of public annual figures (company 10-K filings on SEC EDGAR;
    S&P Global Market Intelligence via StockAnalysis.com snapshot of 2 Dec 2026 for the QRC screen). Peers: rounded latest-year
    approximations for illustration only. $ in billions unless noted; per-share figures in dollars. Prices are illustrative inputs. */
 window.SQ_DATA = (() => {
 const FY = ['FY21', 'FY22', 'FY23', 'FY24', 'FY25'];
 const T = {
- LMT: {n: 'Lockheed Martin', cik: 936468, grp: 'def', role: 'Core', real: 1, px: 600, sh: 0.233, roic: 29,
-  sec: ['Aerospace & defense', 'Aeroespacial y defensa'],
-  d: ['Designs and builds military aircraft (F-35), missiles, helicopters and satellites, mostly for the U.S. government and allies.', 'Diseña y fabrica aviones militares (F-35), misiles, helicópteros y satélites, sobre todo para el gobierno de EE. UU. y sus aliados.'],
-  moat: ['Long, classified programs and decades of security clearances make it hard for newcomers to win the same contracts. Concentration risk: one main customer.', 'Programas largos y clasificados y décadas de autorizaciones de seguridad hacen difícil que un recién llegado gane los mismos contratos. Riesgo de concentración: un cliente principal.'],
-  own: [75, 1, 24], seg: [[['Aeronautics', 'Aeronáutica'], 40], [['Missiles & Fire Control', 'Misiles y control de fuego'], 20], [['Rotary & Mission Systems', 'Sistemas rotativos y de misión'], 23], [['Space', 'Espacio'], 17]],
-  rev: [67.0, 66.0, 67.6, 71.0, 75.0], ebitda: [10.4, 9.7, 10.0, 8.6, 9.0], oi: [9.1, 8.3, 8.5, 7.0, 7.4], ni: [6.3, 5.7, 6.9, 5.3, 5.0], eps: [22.76, 21.66, 27.55, 22.31, 21.50], dps: [10.60, 11.40, 12.15, 12.75, 13.35],
-  cash: [3.6, 2.5, 1.4, 2.5, 4.0], debt: [11.7, 15.5, 17.5, 20.3, 21.0], eq: [11.0, 9.3, 6.8, 6.3, 6.5], ocf: [9.2, 7.8, 7.9, 7.0, 8.5], capex: [1.5, 1.7, 1.7, 1.6, 1.7], ye: [355, 486, 453, 486, 470]},
+ KO: {n: 'Coca-Cola', cik: 21344, grp: 'stp', role: 'Core', real: 1, px: 70, sh: 4.3, roic: 15,
+  sec: ['Consumer staples', 'Consumo básico'],
+  d: ['Makes beverage concentrates and syrups and sells them to bottlers around the world. Brands include Coca-Cola, Sprite, Fanta, Dasani and Costa.', 'Fabrica concentrados y jarabes de bebidas y los vende a embotelladores en todo el mundo. Sus marcas incluyen Coca-Cola, Sprite, Fanta, Dasani y Costa.'],
+  moat: ['One of the most recognized brands on earth and a bottling network built over a century. Risks to study: shifting tastes away from sugary drinks and currency swings.', 'Una de las marcas más reconocidas del mundo y una red de embotelladores construida durante un siglo. Riesgos a estudiar: cambios de gusto lejos de las bebidas azucaradas y variaciones de divisas.'],
+  own: [66, 1, 33], seg: [[['North America', 'Norteamérica'], 38], [['Europe, Middle East & Africa', 'Europa, Oriente Medio y África'], 20], [['Latin America', 'Latinoamérica'], 14], [['Asia Pacific', 'Asia-Pacífico'], 10], [['Global Ventures', 'Global Ventures'], 6], [['Bottling Investments', 'Inversiones en embotelladoras'], 12]],
+  rev: [38.7, 43.0, 45.8, 47.1, 47.5], ebitda: [12.0, 12.8, 13.3, 13.0, 14.5], oi: [10.1, 10.9, 11.3, 10.9, 12.0], ni: [9.8, 9.5, 10.7, 10.6, 12.5], eps: [2.25, 2.19, 2.47, 2.46, 2.90], dps: [1.68, 1.76, 1.84, 1.94, 2.04],
+  cash: [11.3, 12.0, 11.0, 10.8, 11.0], debt: [41.0, 39.0, 40.0, 44.0, 45.0], eq: [24.1, 24.1, 25.9, 24.9, 27.0], ocf: [12.6, 11.6, 11.6, 6.8, 8.5], capex: [1.4, 1.5, 1.85, 2.1, 2.2], ye: [60, 60, 58, 62, 70]},
  'BRK.B': {n: 'Berkshire Hathaway (Class B)', cik: 1067983, grp: 'ins', role: 'Core', real: 1, px: 575, sh: 2.16, roic: 17,
   sec: ['Insurance & conglomerate', 'Seguros y conglomerado'],
   d: ['A holding company: insurance (GEICO, reinsurance), the BNSF railroad, energy utilities, manufacturers, retailers, and a large stock portfolio.', 'Una sociedad de cartera: seguros (GEICO, reaseguros), el ferrocarril BNSF, servicios de energía, fabricantes, minoristas y una gran cartera de acciones.'],
@@ -36,9 +36,9 @@ const T = {
   cash: [31.6, 23.4, 23.1, 24.6, 20.0], debt: [33.8, 39.7, 29.3, 36.6, 47.0], eq: [74.0, 76.8, 68.8, 71.5, 78.0], ocf: [23.4, 21.2, 22.8, 24.3, 24.5], capex: [3.65, 4.0, 4.5, 4.4, 4.6], ye: [171, 177, 157, 145, 205],
   note: ['Revenue shown for continuing operations (after the Kenvue separation). FY23 net income includes a one-time gain from Kenvue.', 'Ingresos de operaciones continuas (tras la separación de Kenvue). La utilidad neta del FY23 incluye una ganancia única por Kenvue.']},
  // peers: latest fiscal year only, rounded, illustrative
- NOC: {n: 'Northrop Grumman', cik: 1133421, grp: 'def', px: 560, sh: 0.143, roic: 13, sec: ['Aerospace & defense', 'Aeroespacial y defensa'], d: ['Stealth bombers, space systems and missile defense.', 'Bombarderos furtivos, sistemas espaciales y defensa antimisiles.'], L: {rev: 42, ebitda: 6.5, ni: 4.2, eps: 29, dps: 8.8, cash: 4.0, debt: 16.5, g: 2}},
- GD: {n: 'General Dynamics', cik: 40533, grp: 'def', px: 340, sh: 0.27, roic: 12, sec: ['Aerospace & defense', 'Aeroespacial y defensa'], d: ['Gulfstream jets, submarines, combat vehicles and IT services.', 'Jets Gulfstream, submarinos, vehículos de combate y servicios de TI.'], L: {rev: 50, ebitda: 6.4, ni: 4.1, eps: 15.3, dps: 5.9, cash: 2.0, debt: 8.5, g: 5}},
- RTX: {n: 'RTX', cik: 101829, grp: 'def', px: 180, sh: 1.34, roic: 7, sec: ['Aerospace & defense', 'Aeroespacial y defensa'], d: ['Jet engines (Pratt & Whitney), avionics (Collins) and missiles (Raytheon).', 'Motores de avión (Pratt & Whitney), aviónica (Collins) y misiles (Raytheon).'], L: {rev: 87, ebitda: 14.5, ni: 6.5, eps: 4.9, dps: 2.6, cash: 6, debt: 39, g: 8}},
+ PEP: {n: 'PepsiCo', cik: 77476, grp: 'stp', px: 145, sh: 1.37, roic: 15, sec: ['Consumer staples', 'Consumo básico'], d: ['Pepsi and Gatorade drinks, Frito-Lay snacks and Quaker foods.', 'Bebidas Pepsi y Gatorade, botanas Frito-Lay y alimentos Quaker.'], L: {rev: 92, ebitda: 15.5, ni: 8.5, eps: 6.2, dps: 5.4, cash: 8, debt: 45, g: 2}},
+ MDLZ: {n: 'Mondelez International', cik: 1103982, grp: 'stp', px: 60, sh: 1.3, roic: 9, sec: ['Consumer staples', 'Consumo básico'], d: ['Oreo, Cadbury and Ritz snacks, sold around the world.', 'Galletas y chocolates Oreo, Cadbury y Ritz, vendidos en todo el mundo.'], L: {rev: 38, ebitda: 6.5, ni: 3.5, eps: 2.7, dps: 1.9, cash: 1.5, debt: 20, g: 3}},
+ PG: {n: 'Procter & Gamble', cik: 80424, grp: 'stp', px: 150, sh: 2.35, roic: 20, sec: ['Consumer staples', 'Consumo básico'], d: ['Tide, Pampers, Gillette and other household and personal-care brands.', 'Tide, Pampers, Gillette y otras marcas del hogar y de cuidado personal.'], L: {rev: 84, ebitda: 22.5, ni: 16, eps: 6.7, dps: 4.1, cash: 9, debt: 34, g: 2}},
  MSFT: {n: 'Microsoft', cik: 789019, grp: 'sw', px: 480, sh: 7.43, roic: 28, sec: ['Software', 'Software'], d: ['Cloud (Azure), Office, Windows, LinkedIn and gaming.', 'Nube (Azure), Office, Windows, LinkedIn y videojuegos.'], L: {rev: 282, ebitda: 160, ni: 102, eps: 13.6, dps: 3.3, cash: 94, debt: 60, g: 15}},
  CRM: {n: 'Salesforce', cik: 1108524, grp: 'sw', px: 250, sh: 0.96, roic: 9, sec: ['Software', 'Software'], d: ['Customer-relationship software sold by subscription.', 'Software de gestión de clientes vendido por suscripción.'], L: {rev: 41, ebitda: 13, ni: 6.5, eps: 6.7, dps: 1.6, cash: 15, debt: 11, g: 9}},
  INTU: {n: 'Intuit', cik: 896878, grp: 'sw', px: 650, sh: 0.28, roic: 18, sec: ['Software', 'Software'], d: ['TurboTax, QuickBooks, Credit Karma and Mailchimp.', 'TurboTax, QuickBooks, Credit Karma y Mailchimp.'], L: {rev: 18.8, ebitda: 5.8, ni: 3.9, eps: 13.7, dps: 4.2, cash: 4, debt: 6, g: 16}},
@@ -48,10 +48,10 @@ const T = {
  CB: {n: 'Chubb', cik: 896159, grp: 'ins', px: 300, sh: 0.40, roic: 9, sec: ['Insurance', 'Seguros'], d: ['Global property, casualty and specialty insurance.', 'Seguros globales de propiedad, responsabilidad y especialidades.'], L: {rev: 58, ebitda: 13, ni: 10, eps: 25, dps: 3.8, cash: 2, debt: 17, g: 6}},
  MKL: {n: 'Markel Group', cik: 1096343, grp: 'ins', px: 2000, sh: 0.0127, roic: 8, sec: ['Insurance & holdings', 'Seguros y participaciones'], d: ['Specialty insurance plus a group of owned businesses, often called a "baby Berkshire".', 'Seguros especializados más un grupo de negocios propios, a menudo llamado un "pequeño Berkshire".'], L: {rev: 16, ebitda: 3.5, ni: 2.5, eps: 190, dps: 0, cash: 4, debt: 4.5, g: 3}}
 };
-const GRP = {def: ['LMT', 'NOC', 'GD', 'RTX'], sw: ['ADBE', 'MSFT', 'CRM', 'INTU'], hc: ['JNJ', 'ABT', 'MRK', 'PFE'], ins: ['BRK.B', 'CB', 'MKL']};
+const GRP = {stp: ['KO', 'PEP', 'MDLZ', 'PG'], sw: ['ADBE', 'MSFT', 'CRM', 'INTU'], hc: ['JNJ', 'ABT', 'MRK', 'PFE'], ins: ['BRK.B', 'CB', 'MKL']};
 /* QRC 6-factor screen snapshot (same as Arthur's Camelot in five.js). p Passes, w Watch, f Fails. */
 const SCREEN = {
- LMT: [['f', '1.5x'], ['p', '$9.9B'], ['f', '+7.9%'], ['p', '+43%'], ['p', '87%'], ['f', '2.2']],
+ KO: [['f', '2.3x'], ['p', '$14B'], ['f', '+2%'], ['p', '+18%'], ['p', '90%'], ['f', '3.4']],
  'BRK.B': [['p', 'cash'], ['p', '$119B'], ['f', '+6.2%'], ['w', '-4%'], ['p', '96%'], ['f', 'n/m']],
  ADBE: [['p', '0.1x'], ['p', '$9.9B'], ['f', '+12%'], ['p', '+12%'], ['f', '61%'], ['p', '0.7']],
  JNJ: [['p', '0.8x'], ['p', '$34B'], ['f', '+7.8%'], ['w', '+5%'], ['p', '93%'], ['f', '5.0']]

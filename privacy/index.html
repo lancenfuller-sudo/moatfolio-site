@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy · Moatfolio</title>
+<meta name="description" content="How Moatfolio handles waitlist email addresses and the information saved in your browser. Education only.">
+<link rel="canonical" href="https://moatfolio.ai/privacy/">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="../assets/icon-64.png">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.prose{max-width:760px}.prose h2{margin-top:32px}.prose p,.prose li{line-height:1.6}.prose ul{padding-left:20px}</style>
+</head>
+<body>
+<a class="skip" href="#main" data-es="Saltar al contenido">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="../" aria-label="moatfolio.ai"><span class="wm"><b>moat</b>folio<i>.ai</i></span></a>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+</div></header>
+
+<main id="main">
+<section><div class="wrap prose">
+  <h1 data-es="Privacidad">Privacy</h1>
+  <p class="note" data-es="Última actualización: 15 de diciembre de 2026.">Last updated: December 15, 2026.</p>
+
+  <h2 data-es="Correos de la lista de espera">Waitlist email addresses</h2>
+  <p data-es="Si te unes a la lista de espera en moatfolio.ai, el formulario abre tu propia app de correo con un mensaje listo para enviar, dirigido a lfuller@quantumridgecapital.com. La dirección de correo que envías la recibe y la conserva Quantum Ridge Capital LLC. La usamos solo para enviarte novedades educativas de Moatfolio. Nunca la vendemos.">If you join the waitlist on moatfolio.ai, the form opens your own email app with a ready-to-send message addressed to lfuller@quantumridgecapital.com. The email address you submit is sent to and kept by Quantum Ridge Capital LLC. We use it only to send you Moatfolio education updates. We never sell it.</p>
+  <p data-es="Este sitio no tiene base de datos y no guarda tu correo por sí mismo. El campo opcional de correo dentro de la app beta se guarda solo en tu dispositivo y no se envía a ninguna parte.">This website has no database and does not store your email itself. The optional email box inside the beta app is saved only on your own device and is not sent anywhere.</p>
+
+  <h2 data-es="Almacenamiento local (localStorage)">Browser storage (localStorage)</h2>
+  <p data-es="Este sitio usa el localStorage de tu navegador para guardar tus preferencias (como el idioma y la moneda) y tu progreso y tus elecciones de práctica en tu propio dispositivo. Esa información permanece en tu dispositivo; nosotros no la recibimos. Puedes borrarla en cualquier momento eliminando los datos del sitio en la configuración de tu navegador.">This site uses your browser's localStorage to save your preferences (such as language and currency) and your progress and practice choices on your own device. That information stays on your device; we do not receive it. You can erase it at any time by clearing this site's data in your browser settings.</p>
+
+  <h2 data-es="Otros datos técnicos">Other technical details</h2>
+  <ul>
+    <li data-es="El código de este sitio no establece cookies y no usa herramientas de analítica ni de publicidad.">The code of this site does not set cookies and uses no analytics or advertising tools.</li>
+    <li data-es="Las páginas se sirven desde GitHub Pages. Como cualquier servidor web, el proveedor puede recibir datos técnicos normales de la solicitud, como tu dirección IP, cuando abres una página.">The pages are served from GitHub Pages. Like any web host, the provider may receive standard request details, such as your IP address, when you open a page.</li>
+    <li data-es="La app beta también carga tipos de letra desde Google Fonts y rsms.me, por lo que esos proveedores pueden ver tu dirección IP cuando abres la beta.">The beta app also loads typefaces from Google Fonts and rsms.me, so those providers can see your IP address when you open the beta.</li>
+  </ul>
+
+  <h2 data-es="Cómo pedir que borremos tu correo">Having your email removed</h2>
+  <p data-html data-es="Puedes pedir que eliminemos tu dirección de correo escribiendo a <a href='mailto:lfuller@quantumridgecapital.com'>lfuller@quantumridgecapital.com</a>.">You can ask to have your email address removed by writing to <a href="mailto:lfuller@quantumridgecapital.com">lfuller@quantumridgecapital.com</a>.</p>
+
+  <h2 data-es="Solo educación">Education only</h2>
+  <p data-es="Moatfolio es una herramienta educativa de Quantum Ridge Capital LLC (Viera, Florida). Los ejemplos son hipotéticos. Quantum Ridge Capital LLC no es un asesor de inversiones registrado y no brinda asesoría de inversiones.">Moatfolio is an educational tool from Quantum Ridge Capital LLC (Viera, Florida). Examples are hypothetical. Quantum Ridge Capital LLC is not a registered investment adviser and does not provide investment advice.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><a href="../" data-es="Volver a Moatfolio">Back to Moatfolio</a> · <a href="../beta/" data-es="Probar la beta">Try the beta</a> · <a href="mailto:lfuller@quantumridgecapital.com">lfuller@quantumridgecapital.com</a></p>
+  <div class="legal"><p>© 2026 Quantum Ridge Capital LLC</p></div>
+</div></footer>
+<script>
+(function(){
+var KEY='moatfolio.lang',$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+$$('[data-es]').forEach(function(e){e.setAttribute('data-en',e.hasAttribute('data-html')?e.innerHTML:e.textContent)});
+var title={en:'Privacy · Moatfolio',es:'Privacidad · Moatfolio'};
+function pick(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='es')return q;try{var s=localStorage.getItem(KEY);if(s==='en'||s==='es')return s}catch(e){}return (navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en'}
+function apply(l){document.documentElement.lang=l;document.title=title[l];
+ $$('[data-es]').forEach(function(e){var v=e.getAttribute(l==='es'?'data-es':'data-en');if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
+ $$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)})}
+$$('.lang button').forEach(function(b){b.addEventListener('click',function(){try{localStorage.setItem(KEY,b.dataset.lang)}catch(e){}apply(b.dataset.lang)})});
+apply(pick());
+})();
+<\/script>
+</body></html>

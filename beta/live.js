@@ -4,7 +4,7 @@
 const W = window.W, {M, L, o, money, nf, pct, esc, C} = W;
 const $ = id => document.getElementById(id);
 const A = () => o('Arthur', 'Arturo');
-W.ARTHUR.shares = {JNJ: 25, LMT: 20, 'BRK.B': 20, ADBE: 25, EXRAIL: 120, EXSODA: 200, EXINSR: 180, EXCNDY: 250};
+W.ARTHUR.shares = {JNJ: 25, KO: 150, 'BRK.B': 20, ADBE: 25, EXRAIL: 120, EXSODA: 200, EXINSR: 180, EXCNDY: 250};
 /* ---- ET clock + session ---- */
 const fmt = new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: false});
 W.et = () => { const p = Object.fromEntries(fmt.formatToParts(new Date()).map(x => [x.type, x.value])), h = (+p.hour) % 24, mins = h * 60 + +p.minute, wk = !['Sat', 'Sun'].includes(p.weekday);

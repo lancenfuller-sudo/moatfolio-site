@@ -10,7 +10,7 @@ W.ARTHUR = {goalMonthly: 1500, horizon: 20, risk: 'moderate', legacy: 500000, le
 /* ---- Extra example fundamentals for the EXAMPLE companies (all fictional) ---- */
 W.EXP = {
  JNJ: {eps: 6.6, bvps: 34, fcfps: 8.5, g: 5, wacc: 7, ic: 27, estab: 5, beta: .5, vol: 15, mu: 7},
- LMT: {eps: 27, bvps: 28, fcfps: 28, g: 4, wacc: 8, ic: 14, estab: 5, beta: .6, vol: 20, mu: 8},
+ KO: {eps: 3.0, bvps: 6.3, fcfps: 2.2, g: 4, wacc: 7, ic: 12, estab: 5, beta: .6, vol: 15, mu: 7},
  'BRK.B': {eps: 22, bvps: 330, fcfps: 18, g: 6, wacc: 8, ic: 40, estab: 5, beta: .9, vol: 17, mu: 9},
  ADBE: {eps: 17, bvps: 40, fcfps: 20, g: 9, wacc: 9, ic: 30, estab: 4, beta: 1.2, vol: 30, mu: 11},
  EXRAIL: {eps: 6.4, bvps: 52, fcfps: 5.6, g: 6, wacc: 8, ic: 9, estab: 4, beta: .9, vol: 19, mu: 9},
