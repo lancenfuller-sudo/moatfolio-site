@@ -7,7 +7,7 @@ window.BRAND = {
   key: 'moatfolio',                       // localStorage prefix
   name: 'Moatfolio',
   wordmark: ['moat', 'folio', '.ai'],     // lowercase Outfit wordmark: [blue, white, blue-smaller]
-  domain: 'moatfolio.ai',                 // shown as "coming soon": not registered yet
+  domain: 'moatfolio.ai',                 // live site domain
   owl: {en: 'Archimedes', es: 'Arquímedes'},
   sloganA: {en: 'Build your Moat.', es: 'Construye tu Foso.'},
   sloganB: {en: 'Defend your Legacy.', es: 'Defiende tu Legado.'},
