@@ -54,3 +54,7 @@ html,body{background:#F7F4EE;color:#0B1620}
 .brandlinks a{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:140px;min-height:72px;padding:10px 14px;background:#F7F4EE;border:1px solid #E5E0D6;border-radius:16px;text-decoration:none}
 .brandlinks img{height:30px!important;width:auto!important}
 .brandlinks small{font-size:14px;color:#0077B3;font-weight:600}
+
+/* Brand footer cards: keep each card label (e.g. QUANTUMridge quantumridgecapital.com) on one line on phones */
+@media (max-width:560px){.brandbox{padding-left:12px;padding-right:12px}.brandlinks a{padding-left:6px;padding-right:6px}.brandlinks small{white-space:nowrap}}
+@media (max-width:340px){.brandlinks small{font-size:12.5px}}
