@@ -176,6 +176,7 @@ details>summary{min-height:44px;cursor:pointer;font-weight:600}
 .sheet-bar{background:#F7F4EE!important;backdrop-filter:none!important;border-bottom:1px solid var(--line)!important;min-height:60px}
 .sheet-bar b{font-size:1.1rem}
 .d-grid{gap:12px}.dcard{padding:16px}.d-actions{display:flex;gap:10px;flex-wrap:wrap}
+.sres .sr{position:static;height:auto;overflow:visible;clip:auto;clip-path:none}
 .sr{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;width:100%;min-height:60px;background:transparent;border:0;border-bottom:1px solid var(--line);color:#0B1620;text-align:left;padding:10px 4px;cursor:pointer}
 .set-row{border-bottom:1px solid var(--line);padding:16px 0}
 .search-in{width:100%;padding:12px 16px}
@@ -470,3 +471,7 @@ a,.up,.pill.up,.al.up .g,.link,.backbar,.lvchip,.ag-side.buy,.statpass{color:var
 .tabbar a.active{color:var(--brand)}.tabbar a.active svg{stroke:var(--brand)}
 /* ES overflow guard:let grid children shrink; long <option> text must not widen cards */
 .five-layout>*,.grid2>*,.card-form>*{min-width:0}.card-form,.glass.card-form{max-width:100%}select{max-width:100%;text-overflow:ellipsis}
+
+/* 390px phone polish: zero horizontal overflow */
+html,body{max-width:100%;overflow-x:clip}
+@media (max-width:480px){.sres .sr{grid-template-columns:58px minmax(0,1fr) auto;gap:8px;padding:10px 2px}.sres .sr .pill,.sres .sr .chip{display:none}.sres .sr .nm{min-width:0}.sheet-body{padding:14px 14px 24px}.sheet-bar{padding:12px 14px}.d-px .big-num{font-size:2rem}.sq-grid2{grid-template-columns:1fr!important}.sq-scroll,.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
