@@ -2,7 +2,11 @@
 (() => {
 const D = window.MOAT_I18N;
 const W = window.W = {};
-W.lang = (() => { const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'es') return q; const s = localStorage.getItem(window.BRAND.key + '.lang'); if (s) return s; return (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en'; })();
+/* Language comes from the URL path: /es/beta/ is the Spanish edition (like flowfund.ai/es/). Old ?lang= links are redirected in each page's <head>. */
+W.lang = /\/es\/beta\/(index\.html)?$/.test(location.pathname) ? 'es' : 'en';
+/* Other-language URL for this same beta page, keeping view/lesson/tour parameters and the hash. */
+W.langUrl = l => { const es = /\/es\/beta\/(index\.html)?$/.test(location.pathname); const q = new URLSearchParams(location.search); q.delete('lang'); const s = q.toString();
+  const base = l === 'es' ? (es ? './' : '../es/beta/') : (es ? '../../beta/' : './'); return base + (s ? '?' + s : '') + location.hash; };
 W.cur = localStorage.getItem(window.BRAND.key + '.cur') || 'USD';
 W.loc = () => W.lang === 'es' ? 'es-419' : 'en-US';
 W.tok = s => typeof s !== 'string' ? s : s.replace(/\{(brand|owl|domain|sloganA|sloganB|tag2|arthur|lab)\}/g, (m, k) => { const b = window.BRAND, v = k === 'brand' ? b.name : k === 'domain' ? b.domain : b[k]; return v && typeof v === 'object' ? (v[W.lang] ?? v.en) : v; });

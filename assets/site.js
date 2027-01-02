@@ -9,26 +9,33 @@ es:{share:'Moatfolio: Construye tu foso. Defiende tu legado. Aprende a invertir 
 $$('[data-es]').forEach(function(e){e.setAttribute('data-en',e.hasAttribute('data-html')?e.innerHTML:e.textContent)});
 var title={en:'Moatfolio: Build your Moat. Defend your Legacy.',es:'Moatfolio: Construye tu foso. Defiende tu legado.'};
 var lang='en';
-function pick(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='es')return q;try{var s=localStorage.getItem(KEY);if(s==='en'||s==='es')return s}catch(e){}return (navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en'}
+/* Language comes from the URL path: /es/ is the Spanish edition (like flowfund.ai/es/). */
+var IS_ES=/\/es\/(index\.html)?$/.test(location.pathname);
+function pick(){return IS_ES?'es':'en'}
 function apply(l){lang=l;document.documentElement.lang=l;document.title=title[l];
  $$('[data-es]').forEach(function(e){var v=e.getAttribute(l==='es'?'data-es':'data-en');if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
- $$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
- $$('[data-beta]').forEach(function(a){var b=a.getAttribute('data-beta')||'beta/';a.href=b+(l==='es'?(b.indexOf('?')>0?'&':'?')+'lang=es':'')});
+ $$('.lang [data-lang-link]').forEach(function(b){if(b.dataset.langLink===l)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ /* Keep the visitor on the same section and keep beta deep links (view, lesson) when switching language. */
+ $$('[data-lang-link]').forEach(function(a){var base=a.getAttribute('href').split('#')[0].split('?')[0];a.href=base+(location.search.replace(/([?&])lang=(en|es)(&|$)/,'$1').replace(/[?&]$/,''))+location.hash});
+ window.addEventListener('hashchange',function(){$$('[data-lang-link]').forEach(function(a){var base=a.getAttribute('href').split('#')[0];a.href=base+location.hash})});
+ $$('[data-beta]').forEach(function(a){var b=a.getAttribute('data-beta')||'beta/';a.href=b});
  $$('a[href^="https://flowfund.ai"]').forEach(function(a){a.href=l==='es'?FLOW_ES:FLOW_EN;if(l==='es')a.setAttribute('hreflang','es');else a.removeAttribute('hreflang')});
  $$('img[data-shot]').forEach(function(i){i.src='assets/shots/'+l+'/'+i.dataset.shot+'.webp'});
  $('#wlEmail').placeholder=T[l].ph;
- var t=T[l],u=encodeURIComponent(URL_+(l==='es'?'?lang=es':'')),x=encodeURIComponent(t.share);
+ var PAGE=URL_+(l==='es'?'es/':'');
+ var t=T[l],u=encodeURIComponent(PAGE),x=encodeURIComponent(t.share);
  $('#shX').href='https://twitter.com/intent/tweet?text='+x+'&url='+u;
  $('#shLi').href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
- $('#shWa').href='https://wa.me/?text='+encodeURIComponent(t.share+' '+URL_+(l==='es'?'?lang=es':''));
- $('#shMail').href='mailto:?subject='+encodeURIComponent(t.sub)+'&body='+encodeURIComponent(t.share+'\n\n'+URL_+(l==='es'?'?lang=es':''));
+ $('#shWa').href='https://wa.me/?text='+encodeURIComponent(t.share+' '+PAGE);
+ $('#shMail').href='mailto:?subject='+encodeURIComponent(t.sub)+'&body='+encodeURIComponent(t.share+'\n\n'+PAGE);
 }
+$$('[data-lang-link]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(KEY,a.dataset.langLink)}catch(e){}})});
 $$('.lang button').forEach(function(b){b.addEventListener('click',function(){try{localStorage.setItem(KEY,b.dataset.lang)}catch(e){}apply(b.dataset.lang)})});
 apply(pick());
 function toast(m){var t=$('#toast');t.textContent=m;clearTimeout(toast._t);toast._t=setTimeout(function(){t.textContent=''},4000)}
-$('#copyLink').addEventListener('click',function(){var u=URL_+(lang==='es'?'?lang=es':'');
+$('#copyLink').addEventListener('click',function(){var u=(URL_+(lang==='es'?'es/':''));
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast(T[lang].copied)},function(){toast(T[lang].copyfail+u)})}else toast(T[lang].copyfail+u)});
-if(navigator.share){var n=$('#nativeShare');n.classList.remove('hide');n.addEventListener('click',function(){navigator.share({title:title[lang],text:T[lang].share,url:URL_+(lang==='es'?'?lang=es':'')}).catch(function(){})})}
+if(navigator.share){var n=$('#nativeShare');n.classList.remove('hide');n.addEventListener('click',function(){navigator.share({title:title[lang],text:T[lang].share,url:(URL_+(lang==='es'?'es/':''))}).catch(function(){})})}
 $('#wl').addEventListener('submit',function(e){e.preventDefault();var em=$('#wlEmail').value.trim();if(!em)return;
  location.href='mailto:lfuller@quantumridgecapital.com?subject='+encodeURIComponent(T[lang].wlsub)+'&body='+encodeURIComponent(T[lang].wlbody+em);toast(T[lang].thanks)});
 })();
@@ -37,5 +44,5 @@ $('#wl').addEventListener('submit',function(e){e.preventDefault();var em=$('#wlE
 q('[data-aria-es]').forEach(function(e){if(!e.hasAttribute('data-aria-en'))e.setAttribute('data-aria-en',e.getAttribute('aria-label')||'')});
 function ariaLang(l){q('[data-aria-es]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute(l==='es'?'data-aria-es':'data-aria-en'))})}
 ariaLang(document.documentElement.lang);
-q('.lang button').forEach(function(b){b.addEventListener('click',function(){ariaLang(b.dataset.lang)})});
+
 })();

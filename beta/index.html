@@ -13,10 +13,12 @@
 <link rel="icon" type="image/png" href="assets/icon-64.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="es" href="?lang=es">
+<link rel="canonical" href="https://moatfolio.ai/beta/">
+<link rel="alternate" hreflang="en" href="https://moatfolio.ai/beta/"><link rel="alternate" hreflang="es" href="https://moatfolio.ai/es/beta/"><link rel="alternate" hreflang="x-default" href="https://moatfolio.ai/beta/">
 <meta property="og:title" content="Moatfolio: Build your Moat. Defend your Legacy.">
 <meta property="og:description" content="Fewer stocks. Wider moats. Get in the Flow. Then build your moat. English & Español.">
 <meta property="og:image" content="assets/moatfolio-app-icon.svg">
+<script>(function(){var q=new URLSearchParams(location.search);if(q.get("lang")==="es"){q.delete("lang");var s=q.toString();location.replace("../es/beta/"+(s?"?"+s:"")+location.hash)}})()</script>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="styles2.css">
 <link rel="stylesheet" href="calm.css">
@@ -48,7 +50,7 @@
     <button class="icon-btn" id="btnSearch" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
     <button class="icon-btn" id="btnSettings" type="button" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
     <div class="lang" role="group" aria-label="Language / Idioma">
-      <button data-lang="en" aria-pressed="true">EN</button><button data-lang="es" aria-pressed="false">ES</button><span class="lang-glider"></span>
+      <a href="./" lang="en" hreflang="en" data-lang-link="en" aria-current="page">EN</a><a href="../es/beta/" lang="es" hreflang="es" data-lang-link="es">ES</a><span class="lang-glider"></span>
     </div>
     <label class="cur"><span class="sr" data-i18n="ui.currency"></span>
       <select id="currency" aria-label="Currency">

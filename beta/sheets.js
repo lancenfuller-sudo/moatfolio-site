@@ -52,7 +52,7 @@ document.addEventListener('click', e => { const t = e.target;
  const g = t.closest('[data-goto]'); if (g) { close(); setTimeout(() => ($('council') || $('five')).scrollIntoView({behavior: 'smooth'}), 280); return; }
  if (t.closest('#btnSearch')) return open('search'); if (t.closest('#btnSettings')) return open('settings');
  const rg = t.closest('#dRanges button'); if (rg && S.type === 'detail') { dRange = rg.dataset.r; document.querySelectorAll('#dRanges button').forEach(b => b.classList.toggle('on', b === rg)); dChart.animate(); return; }
- const sl = t.closest('[data-set-lang]'); if (sl) { document.querySelector(`.lang button[data-lang="${sl.dataset.setLang}"]`).click(); return; }
+ const sl = t.closest('[data-set-lang]'); if (sl) { if (sl.dataset.setLang !== W.lang) location.href = W.langUrl(sl.dataset.setLang); return; }
  if (t.closest('#setTour')) { close(); setTimeout(() => W.startTour && W.startTour(), 300); return; }
  if (t.closest('#setReset')) { Object.keys(localStorage).filter(k => k.startsWith(window.BRAND.key + '.')).forEach(k => localStorage.removeItem(k)); location.reload(); } });
 document.addEventListener('input', e => { if (e.target.id === 'sq') { $('sres').innerHTML = results(e.target.value); } });

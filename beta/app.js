@@ -8,7 +8,7 @@ function applyI18n() { document.documentElement.lang = W.lang === 'es' ? 'es' : 
  document.querySelectorAll('[data-i18n]').forEach(e => { const v = t(e.dataset.i18n); if (typeof v === 'string') e.textContent = v; });
  document.querySelectorAll('[data-i18n-html]').forEach(e => e.innerHTML = t(e.dataset.i18nHtml));
  document.querySelectorAll('[data-i18n-ph]').forEach(e => e.placeholder = t(e.dataset.i18nPh));
- document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === W.lang));
+ document.querySelectorAll('.lang [data-lang-link]').forEach(a => { const l = a.dataset.langLink; if (l === W.lang) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); a.setAttribute('href', W.langUrl(l)); });
  document.querySelector('.lang')?.classList.toggle('es', W.lang === 'es');
  $('copy').textContent = t('d.copy', {y: new Date().getFullYear()}); $('currency').value = W.cur;
  document.title = t('meta.title'); const mt = (sel, v) => { const m = document.querySelector(sel); if (m) m.setAttribute('content', v); };
@@ -64,7 +64,8 @@ function observe() { const io = new IntersectionObserver(es => es.forEach(e => {
 function renderLibArthur() { $('libArthur').innerHTML = `<div class="la-h"><span class="tag-ex">${o('EXAMPLE', 'EJEMPLO')}</span><b>${o('Arthur\'s reading list', 'Lista de lectura de Arturo')}</b></div><div class="la-g"><span class="done">✓ The Intelligent Investor · Mr. Market</span><span class="done">✓ ${o('Berkshire letter', 'Carta de Berkshire')} 1996</span><span class="now">◔ Seeking Wisdom · ${o('inversion', 'inversión')}</span><span>○ Security Analysis · ${o('margin of safety', 'margen de seguridad')}</span></div><p class="fine">${o('Arthur is an example user; his reading progress is example data.', 'Arturo es un usuario de ejemplo; su progreso de lectura es un dato de ejemplo.')}</p>`; }
 function renderAll() { applyI18n(); W.renderFive(); W.calcIncome(); W.renderNW(); renderLab(currentLab); renderThemes(); renderTimeline(); renderChips(); renderLibArthur(); W.initLegacy(); W.renderSquire(); W.renderDash && W.renderDash(); W.renderLiveAll && W.renderLiveAll(); W.renderSheet && W.renderSheet(); W.renderTour && W.renderTour(); document.querySelectorAll('input[type=range]').forEach(r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%')); }
 /* ---------- Events ---------- */
-document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { if (W.lang === b.dataset.lang) return; W.lang = b.dataset.lang; localStorage.setItem(BRAND.key + '.lang', W.lang); renderAll(); resetChat(); }));
+document.querySelectorAll('.lang [data-lang-link]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem(BRAND.key + '.lang', a.dataset.langLink); } catch (e) {} }));
+window.addEventListener('hashchange', () => document.querySelectorAll('.lang [data-lang-link]').forEach(a => a.setAttribute('href', W.langUrl(a.dataset.langLink))));
 $('currency').addEventListener('change', e => { W.cur = e.target.value; localStorage.setItem(BRAND.key + '.cur', W.cur); renderAll(); W.toast(t('ui.currencyNote')); });
 $('nwTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; nwS = b.dataset.s; $('nwTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); W.renderNW(); });
 $('labTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) renderLab(b.dataset.cat); });

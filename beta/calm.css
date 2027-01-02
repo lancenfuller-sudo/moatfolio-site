@@ -475,3 +475,7 @@ a,.up,.pill.up,.al.up .g,.link,.backbar,.lvchip,.ag-side.buy,.statpass{color:var
 /* 390px phone polish: zero horizontal overflow */
 html,body{max-width:100%;overflow-x:clip}
 @media (max-width:480px){.sres .sr{grid-template-columns:58px minmax(0,1fr) auto;gap:8px;padding:10px 2px}.sres .sr .pill,.sres .sr .chip{display:none}.sres .sr .nm{min-width:0}.sheet-body{padding:14px 14px 24px}.sheet-bar{padding:12px 14px}.d-px .big-num{font-size:2rem}.sq-grid2{grid-template-columns:1fr!important}.sq-scroll,.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* EN/ES switch as links to the matching page (/beta/ and /es/beta/). 44px tap targets. */
+.lang a{display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--slate);font-weight:700;font-size:.8rem;min-width:44px;min-height:44px;border-radius:999px;cursor:pointer;position:relative;z-index:1;text-decoration:none;line-height:1}
+.lang a[aria-current=page]{color:#F7F4EE;background:var(--hi)}
+.lang a:focus-visible{outline:2px solid var(--hi);outline-offset:2px}

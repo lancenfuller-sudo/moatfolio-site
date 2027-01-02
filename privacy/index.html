@@ -6,8 +6,10 @@
 <title>Privacy · Moatfolio</title>
 <meta name="description" content="How Moatfolio handles waitlist email addresses and the information saved in your browser. Education only.">
 <link rel="canonical" href="https://moatfolio.ai/privacy/">
+<link rel="alternate" hreflang="en" href="https://moatfolio.ai/privacy/"><link rel="alternate" hreflang="es" href="https://moatfolio.ai/es/privacy/"><link rel="alternate" hreflang="x-default" href="https://moatfolio.ai/privacy/">
 <meta name="theme-color" content="#F7F4EE">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="../assets/icon-64.png">
+<script>(function(){var q=new URLSearchParams(location.search);if(q.get("lang")==="es"){q.delete("lang");var s=q.toString();location.replace("../es/privacy/"+(s?"?"+s:"")+location.hash)}})()</script>
 <link rel="stylesheet" href="../assets/site.css">
 <style>.prose{max-width:760px}.prose h2{margin-top:32px}.prose p,.prose li{line-height:1.6}.prose ul{padding-left:20px}</style>
 </head>
@@ -15,7 +17,7 @@
 <a class="skip" href="#main" data-es="Saltar al contenido">Skip to content</a>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="../" aria-label="moatfolio.ai"><span class="wm"><b>moat</b>folio<i>.ai</i></span></a>
-  <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  <div class="lang" role="group" aria-label="Language / Idioma"><a href="./" lang="en" hreflang="en" data-lang-link="en" aria-current="page">EN</a><a href="../es/privacy/" lang="es" hreflang="es" data-lang-link="es">ES</a></div>
 </div></header>
 
 <main id="main">
@@ -54,11 +56,13 @@
 var KEY='moatfolio.lang',$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 $$('[data-es]').forEach(function(e){e.setAttribute('data-en',e.hasAttribute('data-html')?e.innerHTML:e.textContent)});
 var title={en:'Privacy · Moatfolio',es:'Privacidad · Moatfolio'};
-function pick(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='es')return q;try{var s=localStorage.getItem(KEY);if(s==='en'||s==='es')return s}catch(e){}return (navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en'}
+/* Language comes from the URL path: /es/privacy/ is the Spanish edition. */
+function pick(){return /\/es\/privacy\/(index\.html)?$/.test(location.pathname)?'es':'en'}
 function apply(l){document.documentElement.lang=l;document.title=title[l];
  $$('[data-es]').forEach(function(e){var v=e.getAttribute(l==='es'?'data-es':'data-en');if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
- $$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)})}
-$$('.lang button').forEach(function(b){b.addEventListener('click',function(){try{localStorage.setItem(KEY,b.dataset.lang)}catch(e){}apply(b.dataset.lang)})});
+ $$('.lang [data-lang-link]').forEach(function(b){if(b.dataset.langLink===l)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+$$('[data-lang-link]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(KEY,a.dataset.langLink)}catch(e){}})});
+$$('[data-lang-link]').forEach(function(a){a.href=a.getAttribute('href')+location.hash});
 apply(pick());
 })();
 <\/script>
